@@ -20,12 +20,12 @@
     <!-- BARRE DE PROGRESSION -->
     <div id="xp-bar-container"><div id="xp-bar"></div></div>
 
-    <!-- NOTIFICATION SYSTÈME -->
+    <!-- NOTIFICATION -->
     <div id="achievement-toast">
         <div class="toast-indicator"></div>
         <div>
-            <h4 id="toast-title">SYS_NOTIFICATION</h4>
-            <p id="achievement-text">Module chargé.</p>
+            <h4 id="toast-title">NOTIFICATION</h4>
+            <p id="achievement-text">Action effectuée.</p>
         </div>
     </div>
 
@@ -41,10 +41,11 @@
 
     <!-- DOCK FLOTTANT EN BAS -->
     <nav id="cyber-dock">
-        <a href="#about" class="dock-item active" title="Accueil"><i class="fa-solid fa-house"></i></a>
+        <a href="#home" class="dock-item active" title="Accueil"><i class="fa-solid fa-house"></i></a>
         <a href="#projects" class="dock-item" title="Projets"><i class="fa-solid fa-gamepad"></i></a>
         <a href="#experience" class="dock-item" title="Expérience Pro"><i class="fa-solid fa-briefcase"></i></a>
         <a href="#skills" class="dock-item" title="Compétences / Acquisitions"><i class="fa-solid fa-layer-group"></i></a>
+        <a href="#about-me" class="dock-item" title="À propos de moi"><i class="fa-solid fa-user"></i></a>
         <a href="#background" class="dock-item" title="Mon Parcours"><i class="fa-solid fa-graduation-cap"></i></a>
         <a href="#contact" class="dock-item" title="Contact"><i class="fa-solid fa-envelope"></i></a>
         <span class="dock-divider"></span>
@@ -60,14 +61,14 @@
     <div class="viewport-grid"></div>
     <div class="ambient-glow glow-cyan"></div>
     <div class="ambient-glow glow-magenta"></div>
-    <div class="blockout-watermark">LEVEL_VIEW // UNLIT_GREYBOX_MODE</div>
+    <div class="blockout-watermark">VUE GREYBOX // BLOCKOUT</div>
 
     <main id="app-wrapper">
 
         <!-- =========================================
-             HERO SECTION + LD_SANDBOX
+             ACCUEIL + BAC À SABLE LEVEL DESIGN
              ========================================= -->
-        <section id="about" class="section hero-section">
+        <section id="home" class="section hero-section">
             <div class="hero-grid">
                 <div class="hero-left reveal">
                     <h1 class="hero-title">
@@ -77,36 +78,24 @@
 
                     <div class="hero-subtitle">
                         <span class="sub-bar"></span>
-                        <span class="lang-txt" data-fr="GAME DESIGNER // LEVEL DESIGNER // UX DESIGNER" data-en="GAME DESIGNER // LEVEL DESIGNER // UX DESIGNER">GAME DESIGNER // LEVEL DESIGNER // UX DESIGNER</span>
+                        <span class="lang-txt" data-fr="GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER" data-en="GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER">GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER</span>
                     </div>
 
-                    <!-- TERMINAL SYS_STATUS -->
-                    <div class="cyber-terminal">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="terminal-status">SYS_STATUS: <span class="online">// ONLINE //</span></span>
-                        </div>
-                        <div class="terminal-body">
-                            <p id="typewriter-text"></p>
-                            <div class="terminal-extra-feeds">
-                                <p class="feed-line lang-txt" data-fr="> DATA_FEED: Mes créations sont nourries par des œuvres vidéoludiques majeures, le cinéma et une culture musicale très ancrée.<br>> Ces passions sont le moteur qui alimente mon envie de forger des mécaniques originales et les mondes de demain." data-en="> DATA_FEED: My creations are fueled by major video game works, cinema, and a deeply rooted musical culture.<br>> These passions drive my desire to forge original mechanics and the worlds of tomorrow.">
-                                    > DATA_FEED: Mes créations sont nourries par des œuvres vidéoludiques majeures, le cinéma et une culture musicale très ancrée.<br>
-                                    > Ces passions sont le moteur qui alimente mon envie de forger des mécaniques originales et les mondes de demain.
-                                </p>
-                                <p class="feed-objective lang-txt" data-fr="> CURRENT_OBJECTIVE: Recherche d'opportunité de stage // Février à Avril 2027 et d'une alternance à partir de Septembre 2027. //" data-en="> CURRENT_OBJECTIVE: Looking for an internship opportunity // February to April 2027 and a work-study program starting September 2027. //">
-                                    > CURRENT_OBJECTIVE: Recherche d'opportunité de stage // Février à Avril 2027 et d'une alternance à partir de Septembre 2027. //
-                                </p>
-                            </div>
+                    <div class="hero-intro-card">
+                        <p class="intro-lead lang-txt" data-fr="Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur." data-en="Game Design student at ISART Digital Paris with a background in software development (BTS SIO SLAM), I design game systems, levels, and interfaces crafted for player enjoyment and clarity.">
+                            Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur.
+                        </p>
+                        <div class="intro-availability">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span class="lang-txt" data-fr="À la recherche d'un <strong>stage de février à avril 2027</strong> et d'une <strong>alternance à partir de septembre 2027</strong>." data-en="Looking for an <strong>internship from February to April 2027</strong> and a <strong>work-study program starting September 2027</strong>.">
+                                À la recherche d'un <strong>stage de février à avril 2027</strong> et d'une <strong>alternance à partir de septembre 2027</strong>.
+                            </span>
                         </div>
                     </div>
 
                     <div class="hero-actions">
                         <a href="#projects" class="btn-cyber-primary">
-                            <span class="lang-txt" data-fr="VOIR LES PROJETS" data-en="VIEW PROJECTS">VOIR LES PROJETS</span>
+                            <span class="lang-txt" data-fr="VOIR MES PROJETS" data-en="VIEW MY PROJECTS">VOIR MES PROJETS</span>
                             <i class="fa-solid fa-arrow-down"></i>
                         </a>
                         <a href="STAGECV.pdf" target="_blank" class="btn-cyber-secondary">
@@ -122,7 +111,7 @@
                         <div class="sandbox-topbar">
                             <div class="sandbox-title">
                                 <span class="live-dot"></span>
-                                <span class="lang-txt" data-fr="LD_SANDBOX // LEVEL DESIGN & PATH TESTER" data-en="LD_SANDBOX // LEVEL DESIGN & PATH TESTER">LD_SANDBOX // LEVEL DESIGN & PATH TESTER</span>
+                                <span class="lang-txt" data-fr="BAC À SABLE LEVEL DESIGN" data-en="LEVEL DESIGN SANDBOX">BAC À SABLE LEVEL DESIGN</span>
                             </div>
                             <div class="sandbox-controls">
                                 <div class="speed-switcher" title="Vitesse de simulation du cube">
@@ -171,17 +160,17 @@
                         <div class="sandbox-canvas-box">
                             <canvas id="gd-sandbox-canvas"></canvas>
                             
-                            <!-- TÉLÉMÉTRIE PLAYTESTER -->
+                            <!-- COMPTEUR DE RESPAWNS -->
                             <div class="ld-live-metrics" style="justify-content: flex-end;">
                                 <div class="metric-pill">
-                                    <span>RESPAWNS:</span>
+                                    <span>RESPAWNS :</span>
                                     <strong id="ld-death-count" class="death-counter">0</strong>
                                 </div>
                             </div>
                         </div>
 
                         <div class="sandbox-footer">
-                            <span class="lang-txt" data-fr="<i class='fa-solid fa-mouse-pointer'></i> <strong>CLIQUEZ SUR LA GRILLE</strong> pour placer vos modules LD (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)" data-en="<i class='fa-solid fa-mouse-pointer'></i> <strong>CLICK ON THE GRID</strong> to place LD modules (use <strong>0.5x</strong> or <strong>SLOW ZONE</strong> to slow down the cube)"><i class="fa-solid fa-mouse-pointer"></i> <strong>CLIQUEZ SUR LA GRILLE</strong> pour placer vos modules LD (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)</span>
+                            <span class="lang-txt" data-fr="<i class='fa-solid fa-mouse-pointer'></i> <strong>Cliquez sur la grille</strong> pour placer vos éléments (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)" data-en="<i class='fa-solid fa-mouse-pointer'></i> <strong>Click on the grid</strong> to place elements (use <strong>0.5x</strong> or <strong>SLOW ZONE</strong> to slow down the cube)"><i class="fa-solid fa-mouse-pointer"></i> <strong>Cliquez sur la grille</strong> pour placer vos éléments (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)</span>
                         </div>
                     </div>
                 </div>
@@ -199,15 +188,15 @@
                 </div>
                 <div class="view-switcher">
                     <button class="view-btn active" id="btn-view-grid" onclick="switchProjectView('grid')">
-                        <i class="fa-solid fa-table-cells-large"></i> <span class="lang-txt" data-fr="VUE STUDIO" data-en="STUDIO VIEW">VUE STUDIO</span>
+                        <i class="fa-solid fa-table-cells-large"></i> <span class="lang-txt" data-fr="VUE GRILLE" data-en="GRID VIEW">VUE GRILLE</span>
                     </button>
                     <button class="view-btn" id="btn-view-3d" onclick="switchProjectView('3d')">
-                        <i class="fa-solid fa-cube"></i> <span class="lang-txt" data-fr="CYBER-MAP 3D" data-en="3D CYBER-MAP">CYBER-MAP 3D</span>
+                        <i class="fa-solid fa-cube"></i> <span class="lang-txt" data-fr="CARTE 3D" data-en="3D MAP">CARTE 3D</span>
                     </button>
                 </div>
             </div>
 
-            <!-- VUE STUDIO (GRILLE ENRICHIE - 7 PROJETS) -->
+            <!-- VUE GRILLE (7 PROJETS) -->
             <div id="projects-grid-wrapper" class="reveal">
                 <div class="filter-bar">
                     <button class="filter-btn active" onclick="filterProjects('all', this)">TOUS (7)</button>
@@ -221,13 +210,13 @@
                     <article class="project-card" data-tags="solo ld" onclick="openModal('modal-synergy')">
                         <div class="card-thumb">
                             <img src="synergy1.png" alt="Synergy OS" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE TRAILER & L'ÉTUDE DE CAS" data-en="WATCH TRAILER & CASE STUDY">VOIR LE TRAILER & L'ÉTUDE DE CAS</span></div>
+                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
                             <span class="card-tag solo">SOLO</span>
                         </div>
                         <div class="card-body">
                             <div class="card-meta-row">
                                 <span class="card-genre">PUZZLE / OS SIMULATOR</span>
-                                <span class="card-engine">UNITY • C#</span>
+                                <span class="card-engine">UNITY</span>
                             </div>
                             <h3>SYNERGY OS v95.0</h3>
                             <p class="lang-txt" data-fr="Exploration d'un open-space labyrinthique qui grandi de jours en jours avec une gestion d'une jauge de burn-out." data-en="Exploration of a labyrinthine open-space that grows day by day with the management of a burnout gauge.">Exploration d'un open-space labyrinthique qui grandi de jours en jours avec une gestion d'une jauge de burn-out.</p>
@@ -239,7 +228,7 @@
                     <article class="project-card" data-tags="team ld" onclick="openModal('modal-fling')">
                         <div class="card-thumb">
                             <img src="fling1.png" alt="Fling" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE TRAILER & L'ÉTUDE DE CAS" data-en="WATCH TRAILER & CASE STUDY">VOIR LE TRAILER & L'ÉTUDE DE CAS</span></div>
+                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
                             <span class="card-tag team">ÉQUIPE</span>
                         </div>
                         <div class="card-body">
@@ -263,7 +252,7 @@
                         <div class="card-body">
                             <div class="card-meta-row">
                                 <span class="card-genre">ONE-BUTTON FIGHTING</span>
-                                <span class="card-engine">UNITY • C#</span>
+                                <span class="card-engine">UNITY</span>
                             </div>
                             <h3>KENJIRO</h3>
                             <p class="lang-txt" data-fr="Duel de samouraïs à un seul bouton : profondeur tactique créée par des fenêtres de frames strictes." data-en="One-button samurai duel: tactical depth achieved through strict frame windows.">Duel de samouraïs à un seul bouton : profondeur tactique créée par des fenêtres de frames strictes.</p>
@@ -317,7 +306,7 @@
                         <div class="card-body">
                             <div class="card-meta-row">
                                 <span class="card-genre">JEU DE PLATEAU</span>
-                                <span class="card-engine">ANALOG / EXCEL</span>
+                                <span class="card-engine lang-txt" data-fr="PROTOTYPAGE ET CRÉATION" data-en="PROTOTYPING & CREATION">PROTOTYPAGE ET CRÉATION</span>
                             </div>
                             <h3>MOON PACT</h3>
                             <p class="lang-txt" data-fr="Jeu de plateau stratégique en miroir sous l'influence de la lune." data-en="Strategic mirror board game under the influence of the moon.">Jeu de plateau stratégique en miroir sous l'influence de la lune.</p>
@@ -344,19 +333,19 @@
                 </div>
             </div>
 
-            <!-- VUE 3D INTERACTIVE (CYBER-MAP 3D) -->
+            <!-- VUE 3D INTERACTIVE -->
             <div id="projects-3d-wrapper" style="display: none;">
                 <div id="cyber-ui">
                     <div class="cyber-hud-top">
                         <div class="cyber-telemetry">
-                            <span class="status-tag"><i class="fa-solid fa-crosshairs"></i> LEVEL_SELECT // 7 BUILDS</span>
+                            <span class="status-tag"><i class="fa-solid fa-gamepad"></i> SÉLECTION DES PROJETS (7)</span>
                         </div>
                         <div class="cyber-reticle">
                             <div class="cyber-image-preview" id="cyber-image-container" style="display: none;">
                                 <img id="cyber-hud-image" src="" alt="Aperçu du projet">
                             </div>
-                            <div id="cyber-target-cat">// SÉLECTIONNEZ UN NOEUD //</div>
-                            <div id="cyber-target-name">SURVOLEZ UN PROJET</div>
+                            <div id="cyber-target-cat">SÉLECTIONNEZ UN PROJET</div>
+                            <div id="cyber-target-name">SURVOLEZ UN CRISTAL</div>
                             <div id="cyber-target-team" style="display: none;"></div>
                             <div id="cyber-target-roles" class="cyber-roles-container"></div>
                         </div>
@@ -417,7 +406,7 @@
         <section id="skills" class="section">
             <div class="section-header reveal">
                 <div>
-                    <span class="section-index">03 // STACK & SAVOIR-FAIRE</span>
+                    <span class="section-index">03 // COMPÉTENCES</span>
                     <h2 class="lang-txt" data-fr="COMPÉTENCES / ACQUISITIONS" data-en="SKILLS / ACQUISITIONS">COMPÉTENCES / ACQUISITIONS</h2>
                 </div>
             </div>
@@ -470,12 +459,72 @@
         </section>
 
         <!-- =========================================
-             SECTION 04 : MON PARCOURS
+             SECTION 04 : À PROPOS DE MOI
+             ========================================= -->
+        <section id="about-me" class="section">
+            <div class="section-header reveal">
+                <div>
+                    <span class="section-index">04 // INSPIRATIONS</span>
+                    <h2 class="lang-txt" data-fr="À PROPOS DE MOI" data-en="ABOUT ME">À PROPOS DE MOI</h2>
+                </div>
+            </div>
+
+            <div class="favorites-grid reveal">
+                <!-- JEUX PRÉFÉRÉS -->
+                <div class="fav-pillar">
+                    <div class="fav-header">
+                        <div class="fav-icon cyan"><i class="fa-solid fa-gamepad"></i></div>
+                        <div>
+                            <h3 class="lang-txt" data-fr="MES JEUX PRÉFÉRÉS" data-en="FAVORITE VIDEO GAMES">MES JEUX PRÉFÉRÉS</h3>
+                            <span class="fav-sub lang-txt" data-fr="Références & inspirations Game Design" data-en="Game Design references & inspirations">Références & inspirations Game Design</span>
+                        </div>
+                    </div>
+                    <ul class="fav-list">
+                        <li><span class="fav-num">01</span><span class="fav-name">NieR:Automata</span></li>
+                        <li><span class="fav-num">02</span><span class="fav-name">Final Fantasy VII</span></li>
+                        <li><span class="fav-num">03</span><span class="fav-name">Resident Evil 4</span></li>
+                        <li><span class="fav-num">04</span><span class="fav-name">Persona 5 Royal</span></li>
+                        <li><span class="fav-num">05</span><span class="fav-name">Jak II</span></li>
+                        <li><span class="fav-num">06</span><span class="fav-name">Lost Judgment</span></li>
+                        <li><span class="fav-num">07</span><span class="fav-name">Beyond Good & Evil</span></li>
+                        <li><span class="fav-num">08</span><span class="fav-name">Immortality</span></li>
+                        <li><span class="fav-num">09</span><span class="fav-name">Alan Wake 2</span></li>
+                        <li><span class="fav-num">10</span><span class="fav-name">Metaphor: ReFantazio</span></li>
+                    </ul>
+                </div>
+
+                <!-- FILMS PRÉFÉRÉS -->
+                <div class="fav-pillar">
+                    <div class="fav-header">
+                        <div class="fav-icon magenta"><i class="fa-solid fa-film"></i></div>
+                        <div>
+                            <h3 class="lang-txt" data-fr="MES FILMS PRÉFÉRÉS" data-en="FAVORITE MOVIES">MES FILMS PRÉFÉRÉS</h3>
+                            <span class="fav-sub lang-txt" data-fr="Mise en scène, atmosphère & narration" data-en="Directing, atmosphere & storytelling">Mise en scène, atmosphère & narration</span>
+                        </div>
+                    </div>
+                    <ul class="fav-list cinema-list">
+                        <li><span class="fav-num">01</span><span class="fav-name">Memories of Murder</span></li>
+                        <li><span class="fav-num">02</span><span class="fav-name">Princess Mononoke</span></li>
+                        <li><span class="fav-num">03</span><span class="fav-name">The Shining</span></li>
+                        <li><span class="fav-num">04</span><span class="fav-name">Pulp Fiction</span></li>
+                        <li><span class="fav-num">05</span><span class="fav-name">Raw (Grave)</span></li>
+                        <li><span class="fav-num">06</span><span class="fav-name">Alien</span></li>
+                        <li><span class="fav-num">07</span><span class="fav-name">The Nightmare Before Christmas</span></li>
+                        <li><span class="fav-num">08</span><span class="fav-name">The Elephant Man</span></li>
+                        <li><span class="fav-num">09</span><span class="fav-name">The Ring</span></li>
+                        <li><span class="fav-num">10</span><span class="fav-name">Star Wars : La Revanche des Sith</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 05 : MON PARCOURS
              ========================================= -->
         <section id="background" class="section">
             <div class="section-header reveal">
                 <div>
-                    <span class="section-index">04 // CURSUS</span>
+                    <span class="section-index">05 // FORMATION</span>
                     <h2 class="lang-txt" data-fr="MON PARCOURS" data-en="MY BACKGROUND">MON PARCOURS</h2>
                 </div>
             </div>
@@ -498,11 +547,11 @@
         </section>
 
         <!-- =========================================
-             SECTION 05 : PRÊT À COMMENCER ?
+             SECTION 06 : CONTACT
              ========================================= -->
         <section id="contact" class="section contact-section">
             <div class="contact-box reveal">
-                <span class="section-index">05 // CONTACT</span>
+                <span class="section-index">06 // CONTACT</span>
                 <h2 class="lang-txt" data-fr="PRÊT À COMMENCER ?" data-en="READY TO START?">PRÊT À COMMENCER ?</h2>
                 <p class="lang-txt" data-fr="Actuellement à la recherche d'opportunités en Game Design, QA, Level Design & UX.<br><strong>À la recherche d'un stage (Février à Avril).</strong>" data-en="Currently looking for opportunities in Game Design, QA, Level Design & UX.<br><strong>Looking for an internship (February to April).</strong>">
                     Actuellement à la recherche d'opportunités en Game Design, QA, Level Design & UX.<br>

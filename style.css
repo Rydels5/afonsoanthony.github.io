@@ -52,7 +52,9 @@ body.blockout-mode .project-card,
 body.blockout-mode .skill-pillar,
 body.blockout-mode .exp-card,
 body.blockout-mode .sandbox-card,
-body.blockout-mode .cyber-terminal {
+body.blockout-mode .hero-intro-card,
+body.blockout-mode .fav-pillar,
+body.blockout-mode .about-bio-box {
     border-style: dashed !important;
     border-width: 1.5px !important;
 }
@@ -335,7 +337,7 @@ body.blockout-mode #greybox-toggle { color: var(--magenta); }
    HERO SECTION
    ========================================= */
 .hero-section {
-    min-height: 92vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
     padding-top: 55px;
@@ -395,71 +397,37 @@ body.blockout-mode .title-neon {
     box-shadow: 0 0 10px var(--cyan);
 }
 
-/* TERMINAL SYS_STATUS */
-.cyber-terminal {
+/* CARTE DE PRÉSENTATION HUMAINE */
+.hero-intro-card {
     background: rgba(11, 13, 20, 0.88);
-    border: 1px solid rgba(255, 0, 127, 0.35);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--magenta);
     border-radius: 6px;
-    margin-bottom: 26px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(255, 0, 127, 0.04);
-    overflow: hidden;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
 }
-.terminal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.terminal-dots { display: flex; gap: 7px; }
-.terminal-dots .dot { width: 9px; height: 9px; border-radius: 50%; }
-.dot.red { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green { background: #27c93f; }
-
-.terminal-status {
-    font-family: var(--font-code);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-}
-.terminal-status .online { color: var(--cyan); font-weight: 700; }
-
-.terminal-body { padding: 18px 20px; }
-#typewriter-text {
-    font-family: var(--font-code);
-    font-size: 0.82rem;
+.intro-lead {
+    font-size: 1.08rem;
     color: var(--text-main);
-    min-height: 46px;
-    line-height: 1.55;
+    line-height: 1.65;
+    margin-bottom: 16px;
 }
-#typewriter-text::after {
-    content: '_';
-    color: var(--cyan);
-    animation: blinkCursor 0.9s infinite;
-}
-@keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-.terminal-extra-feeds {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+.intro-availability {
     display: flex;
-    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
-}
-.feed-line {
-    font-family: var(--font-code);
-    font-size: 0.78rem;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.96rem;
     color: var(--text-muted);
-    line-height: 1.55;
 }
-.feed-objective {
-    font-family: var(--font-code);
-    font-size: 0.78rem;
+.intro-availability i {
     color: var(--cyan);
-    font-weight: 600;
-    line-height: 1.5;
+    margin-top: 4px;
+}
+.intro-availability strong {
+    color: var(--cyan);
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -502,7 +470,7 @@ body.blockout-mode .title-neon {
 }
 
 /* =========================================
-   BAC À SABLE LEVEL DESIGN (LD_SANDBOX)
+   BAC À SABLE LEVEL DESIGN
    ========================================= */
 .sandbox-card {
     background: rgba(11, 13, 20, 0.94);
@@ -527,7 +495,7 @@ body.blockout-mode .title-neon {
     align-items: center;
     gap: 9px;
     font-family: var(--font-code);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--cyan);
 }
@@ -590,7 +558,6 @@ body.blockout-mode .title-neon {
     background: var(--cyan-soft);
 }
 
-/* BARRE D'OUTILS LEVEL DESIGN */
 .ld-toolbar {
     display: flex;
     justify-content: space-between;
@@ -690,15 +657,133 @@ body.blockout-mode .sandbox-canvas-box { background: #e4e4e7; }
 .sandbox-footer {
     padding: 9px 14px;
     border-top: 1px solid var(--border-color);
-    font-family: var(--font-code);
-    font-size: 0.67rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
     text-align: center;
 }
 .sandbox-footer i { color: var(--cyan); margin-right: 4px; }
+.sandbox-footer strong { color: var(--text-main); }
 
 /* =========================================
-   SECTION 01 : PROJETS (GRILLE + 3D CYBER-MAP)
+   SECTION 01 : À PROPOS DE MOI (JEUX & FILMS)
+   ========================================= */
+.about-bio-box {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+.about-bio-box p {
+    font-size: 1.08rem;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.fav-pillar {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.fav-pillar:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 12px 30px rgba(0, 243, 255, 0.08);
+}
+
+.fav-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+.fav-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+.fav-icon.cyan {
+    background: var(--cyan-soft);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+.fav-icon.magenta {
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta);
+    color: var(--magenta);
+}
+.fav-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+}
+.fav-sub {
+    display: block;
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.fav-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+}
+.fav-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+.fav-list li:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    transform: translateX(3px);
+}
+.fav-list.cinema-list li:hover {
+    border-color: var(--magenta);
+    background: var(--magenta-soft);
+}
+.fav-num {
+    font-family: var(--font-code);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--cyan);
+    opacity: 0.85;
+}
+.fav-list.cinema-list .fav-num {
+    color: var(--magenta);
+}
+.fav-name {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+/* =========================================
+   SECTION 02 : PROJETS (GRILLE + 3D)
    ========================================= */
 .view-switcher {
     display: flex;
@@ -976,7 +1061,7 @@ body.blockout-mode .sandbox-canvas-box { background: #e4e4e7; }
 }
 
 /* =========================================
-   SECTION 02 : EXPÉRIENCE PRO
+   SECTION 03 : EXPÉRIENCE PRO
    ========================================= */
 .exp-card {
     display: grid;
@@ -1007,7 +1092,7 @@ body.blockout-mode .sandbox-canvas-box { background: #e4e4e7; }
 .exp-cta { font-family: var(--font-code); font-size: 0.8rem; font-weight: 700; color: var(--cyan); }
 
 /* =========================================
-   SECTION 03 : COMPÉTENCES / ACQUISITIONS
+   SECTION 04 : COMPÉTENCES / ACQUISITIONS
    ========================================= */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .skill-pillar { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 28px; transition: border-color 0.25s; }
@@ -1040,7 +1125,7 @@ body.blockout-mode .sandbox-canvas-box { background: #e4e4e7; }
 }
 
 /* =========================================
-   SECTION 04 : MON PARCOURS
+   SECTION 05 : MON PARCOURS
    ========================================= */
 .timeline { border-left: 1px solid var(--border-strong); padding-left: 28px; display: flex; flex-direction: column; gap: 36px; }
 .timeline-item { position: relative; }
@@ -1062,7 +1147,7 @@ body.blockout-mode .sandbox-canvas-box { background: #e4e4e7; }
 .timeline-item p:last-child { color: var(--text-muted); max-width: 720px; }
 
 /* =========================================
-   SECTION 05 : CONTACT & FOOTER
+   SECTION 06 : CONTACT & FOOTER
    ========================================= */
 .contact-box {
     background: var(--surface-color);
@@ -1194,10 +1279,12 @@ footer {
    ========================================= */
 @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .favorites-grid { grid-template-columns: 1fr; }
+    .fav-list { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr; }
     .exp-card { grid-template-columns: 1fr; gap: 14px; }
     .floating-socials { display: none; }
-    #cyber-dock { padding: 8px 14px; gap: 12px; width: 92%; justify-content: space-around; }
+    #cyber-dock { padding: 8px 14px; gap: 10px; width: 94%; justify-content: space-around; }
     .cyber-hud-top { flex-direction: column; gap: 12px; }
     .cyber-reticle { width: 100%; text-align: left; align-items: flex-start; border-right: 1px solid var(--border-strong); border-left: 3px solid var(--magenta); }
     .cyber-roles-container { justify-content: flex-start; }

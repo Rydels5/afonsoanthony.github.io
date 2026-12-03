@@ -1,5 +1,5 @@
 // =========================================
-// 1. INITIALISATION, REVEAL & EFFET TERMINAL
+// 1. INITIALISATION & APPARITION AU SCROLL
 // =========================================
 if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
@@ -11,32 +11,9 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.1 });
 
-const terminalStrings = {
-    fr: "> Profil hybride chargé : De solides bases en développement (BTS SIO SLAM) évoluant vers une spécialisation créative en Game Design à ISART Digital.",
-    en: "> Hybrid profile loaded: Strong software engineering foundation (BTS SIO SLAM) evolving toward a creative specialization in Game Design at ISART Digital."
-};
-let typewriterTimeout = null;
-
-function runTypewriter(text) {
-    const el = document.getElementById('typewriter-text');
-    if (!el) return;
-    clearTimeout(typewriterTimeout);
-    el.textContent = '';
-    let i = 0;
-    function type() {
-        if (i < text.length) {
-            el.textContent += text.charAt(i);
-            i++;
-            typewriterTimeout = setTimeout(type, 16);
-        }
-    }
-    type();
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo(0, 0);
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    runTypewriter(terminalStrings.fr);
 });
 
 // =========================================
@@ -57,8 +34,6 @@ if (langToggleBtn) {
             const val = el.getAttribute('data-' + nextLang);
             if (val) el.innerHTML = val;
         });
-
-        runTypewriter(terminalStrings[nextLang]);
     });
 }
 
@@ -137,14 +112,14 @@ window.triggerBlockoutMode = function() {
     if (blockoutActive) {
         document.body.classList.add('blockout-mode');
         triggerToast(
-            isFr ? "MODE GREYBOX ACTIVÉ" : "GREYBOX MODE ENABLED",
+            isFr ? "Mode Greybox activé" : "Greybox mode enabled",
             isFr ? "Inspection structurelle des volumes." : "Inspecting structural blockout layout."
         );
     } else {
         document.body.classList.remove('blockout-mode');
         triggerToast(
-            isFr ? "RENDU FINAL RESTAURÉ" : "FINAL RENDER RESTORED",
-            isFr ? "Shaders & néons actifs." : "Shaders & neon lighting restored."
+            isFr ? "Rendu final restauré" : "Final render restored",
+            isFr ? "Couleurs et éclairages restaurés." : "Colors and lighting restored."
         );
     }
 };
@@ -170,7 +145,7 @@ window.copyEmail = function() {
             label.innerText = isFr ? "COPIÉ !" : "COPIED!";
             setTimeout(() => { label.innerText = isFr ? "COPIER" : "COPY"; }, 2000);
         }
-        triggerToast(isFr ? "ADRESSE COPIÉE" : "EMAIL COPIED", email);
+        triggerToast(isFr ? "Adresse copiée" : "Email copied", email);
     });
 };
 
@@ -186,7 +161,7 @@ window.addEventListener('scroll', () => {
     }
 
     const sections = document.querySelectorAll('section[id]');
-    let current = 'about';
+    let current = 'home';
     sections.forEach(sec => {
         if (scrollTop >= sec.offsetTop - 250) current = sec.getAttribute('id');
     });
@@ -196,7 +171,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // =========================================
-// 7. SWITCH VUE GRILLE / CYBER-MAP 3D & FILTRES
+// 7. SWITCH VUE GRILLE / CARTE 3D & FILTRES
 // =========================================
 window.switchProjectView = function(mode) {
     const view3d = document.getElementById('projects-3d-wrapper');
@@ -294,7 +269,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // =========================================================================
-// 9. BAC À SABLE LEVEL DESIGN & MULTI-PATHS ("LD_SANDBOX")
+// 9. BAC À SABLE LEVEL DESIGN
 // =========================================================================
 let selectedLdTool = 'platform';
 let sandboxSoundOn = true;
@@ -387,7 +362,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let groundY = height - 40;
     let rowH = (groundY - TOP_OFFSET) / ROWS;
 
-    // Éléments LD : 'platform', 'pad', 'orb', 'slowzone', 'killzone'
     let ldModules = [];
     let particles = [];
     let hoverCell = null;
@@ -563,7 +537,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const rBottom = runner.y + runner.size;
         const rPrevBottom = runner.prevY + runner.size;
 
-        // Vérifie si le cube traverse une SLOW ZONE
         runner.inSlowZone = false;
         for (const m of ldModules) {
             if (m.type === 'slowzone') {
@@ -586,7 +559,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Saut automatique intelligent d'une plateforme vers une autre plateforme ou une Dash Orb
         const aheadCol = Math.floor((runner.x + runner.size + 16) / cellW);
         const currentRow = Math.min(ROWS - 1, Math.max(0, Math.floor((rBottom - 2 - TOP_OFFSET) / rowH)));
         const jumpKey = `${aheadCol}_${currentRow}`;
@@ -605,7 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Interaction avec les modules (Jump Pad, Dash Orb, Killzone)
         for (const m of ldModules) {
             const mx = m.col * cellW + cellW / 2;
             const my = TOP_OFFSET + m.row * rowH + rowH / 2;
@@ -644,7 +615,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Gravité modulée par l'échelle de temps
         if (runner.dashTimer > 0) {
             runner.dashTimer -= effectiveScale;
             runner.vy *= Math.pow(0.85, effectiveScale);
@@ -655,7 +625,6 @@ document.addEventListener('DOMContentLoaded', () => {
         runner.y += runner.vy * effectiveScale;
         runner.grounded = false;
 
-        // Collision par le dessus avec les Plateformes
         if (runner.vy >= 0) {
             const newBottom = runner.y + runner.size;
             for (const m of ldModules) {
@@ -676,7 +645,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Collision avec le Sol
         if (runner.y + runner.size >= groundY) {
             runner.y = groundY - runner.size;
             runner.vy = 0;
@@ -691,7 +659,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const isGreybox = document.body.classList.contains('blockout-mode');
         ctx.clearRect(0, 0, width, height);
 
-        // Grille Level Design
         ctx.strokeStyle = isGreybox ? 'rgba(0,0,0,0.08)' : 'rgba(0, 243, 255, 0.06)';
         ctx.lineWidth = 1;
         for (let c = 0; c <= COLS; c++) {
@@ -703,7 +670,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
         }
 
-        // Prévisualisation cellule survolée
         if (hoverCell) {
             const targetR = (selectedLdTool === 'killzone') ? ROWS - 1 : hoverCell.row;
             ctx.fillStyle = isGreybox ? 'rgba(0,0,0,0.1)' : 'rgba(0, 243, 255, 0.12)';
@@ -712,14 +678,12 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.strokeRect(hoverCell.col * cellW, TOP_OFFSET + targetR * rowH, cellW, rowH);
         }
 
-        // Ligne de sol
         ctx.fillStyle = isGreybox ? '#a1a1aa' : 'rgba(0, 243, 255, 0.08)';
         ctx.fillRect(0, groundY, width, height - groundY);
         ctx.strokeStyle = isGreybox ? '#18181b' : '#00f3ff';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(width, groundY); ctx.stroke();
 
-        // Rendu des modules LD
         for (const m of ldModules) {
             const cx = m.col * cellW + cellW / 2;
             const cy = TOP_OFFSET + m.row * rowH + rowH / 2;
@@ -768,7 +732,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Particules
         for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.x += p.vx;
@@ -781,7 +744,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.globalAlpha = 1;
         }
 
-        // Traînée du Runner
         runner.trail.forEach((tr, idx) => {
             const ratio = idx / runner.trail.length;
             let trailColor = `rgba(0, 243, 255, ${ratio * 0.3})`;
@@ -792,7 +754,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fillRect(tr.x, tr.y, runner.size, runner.size);
         });
 
-        // Avatar Playtester
         let cubeColor = '#00f3ff';
         if (isGreybox) cubeColor = '#18181b';
         else if (runner.dashTimer > 0) cubeColor = '#facc15';
@@ -814,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ========================================================
-// 10. MOTEUR 3D DES PROJETS (CYBER-MAP 3D - 7 PROJETS)
+// 10. MOTEUR 3D DES PROJETS (7 PROJETS)
 // ========================================================
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById('cyberspace-container');
@@ -823,8 +784,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cyberNodes = [
         { id: 'modal-synergy', name: "SYNERGY OS v95.0", category: "PUZZLE / OS SIMULATOR", team: "PROJET SOLO", color: 0xff007f, css: "#ff007f", pos: [0, 0, 5], image: "synergy1.png", roles: ["GAME DESIGN", "LEVEL DESIGN", "UX", "3C"] },
         { id: 'modal-fling', name: "FLING", category: "PLATEFORME 2.5D", team: "PROJET ÉQUIPE", color: 0x00f3ff, css: "#00f3ff", pos: [6, 0, -3], image: "fling1.png", roles: ["LEVEL DESIGN", "GAME DESIGN", "INTÉGRATION"] },
-        { id: 'modal-kenjiro', name: "KENJIRO", category: "ONE BUTTON GAME", team: "PROJET SOLO", color: 0xff007f, css: "#ff007f", pos: [-9, 0, 4], image: "kenjiro.png", roles: ["GAME DESIGN", "SYSTEM DESIGN", "C#", "3C"] },
-        { id: 'modal-dusked', name: "DUSKED", category: "JEU DE RYTHME", team: "PROJET ÉQUIPE", color: 0x00f3ff, css: "#00f3ff", pos: [-6, 0, -2], image: "dusked1.png", roles: ["GAME DESIGN", "LEVEL DESIGN", "INTÉGRATION"] },
+{ id: 'modal-kenjiro', name: "KENJIRO", category: "ONE BUTTON GAME", team: "PROJET SOLO", color: 0xff007f, css: "#ff007f", pos: [-9, 0, 4], image: "kenjiro.png", roles: ["GAME DESIGN", "SYSTEM DESIGN", "3C"] },        { id: 'modal-dusked', name: "DUSKED", category: "JEU DE RYTHME", team: "PROJET ÉQUIPE", color: 0x00f3ff, css: "#00f3ff", pos: [-6, 0, -2], image: "dusked1.png", roles: ["GAME DESIGN", "LEVEL DESIGN", "INTÉGRATION"] },
         { id: 'modal-killer', name: "KILLER SHARK", category: "ACTION / BRAWLER", team: "PROJET ÉQUIPE", color: 0x00f3ff, css: "#00f3ff", pos: [9, 0, 4], image: "killer1.png", roles: ["COMBAT DESIGN", "GAME FEEL"] },
         { id: 'modal-moonpact', name: "MOON PACT", category: "BOARD GAME", team: "PROJET ÉQUIPE", color: 0x00f3ff, css: "#00f3ff", pos: [-3, 0, -8], image: "moonpact1.png", roles: ["GAME DESIGN", "ÉQUILIBRAGE"] },
         { id: 'modal-ue5', name: "PROJET NON DÉVOILÉ", category: "UNREAL ENGINE 5", team: "PROJET SOLO", color: 0x64748b, css: "#94a3b8", pos: [6, 0, -8], image: "", isLocked: true, roles: ["UE5", "LEVEL DESIGN", "3C"] }
@@ -940,7 +900,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const d = hoveredGroup.data;
 
                 hudTargetName.innerText = d.name;
-                hudTargetCat.innerText = `// ${d.category} //`;
+                hudTargetCat.innerText = d.category;
                 hudTargetCat.style.color = d.css;
 
                 hudTargetTeam.innerText = d.team;
@@ -962,8 +922,8 @@ document.addEventListener("DOMContentLoaded", () => {
         } else if (hoveredGroup) {
             gsap.to(hoveredGroup.group.scale, { x: 1, y: 1, z: 1, duration: 0.25 });
             hoveredGroup = null;
-            hudTargetName.innerText = "SURVOLEZ UN PROJET";
-            hudTargetCat.innerText = "// SÉLECTIONNEZ UN NOEUD //";
+            hudTargetName.innerText = "SURVOLEZ UN CRISTAL";
+            hudTargetCat.innerText = "SÉLECTIONNEZ UN PROJET";
             hudTargetCat.style.color = "var(--magenta)";
             hudTargetTeam.style.display = "none";
             hudTargetRoles.innerHTML = "";
@@ -1034,7 +994,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 controls.enabled = true;
                 isCinematicFlying = false;
                 hoveredGroup = null;
-                hudTargetName.innerText = "SURVOLEZ UN PROJET";
+                hudTargetName.innerText = "SURVOLEZ UN CRISTAL";
                 hudImgContainer.style.display = 'none';
                 hudTargetTeam.style.display = "none";
                 hudTargetRoles.innerHTML = "";
@@ -1049,7 +1009,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (window.innerWidth < 960 && !isCinematicFlying) scene.rotation.y += 0.0015;
 
-        const positions = cyberOcean.geometry.attributes.position;
+        const positions = cyberOcean.geometry.attributes.position.array;
         for (let i = 0; i < positions.count; i++) {
             const vx = positions.getX(i);
             const vy = positions.getY(i);
