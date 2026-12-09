@@ -13,6 +13,13 @@
 </head>
 <body>
 
+    <!-- QUADRILLAGE SUBTIL EN ARRIÈRE-PLAN -->
+    <div class="bg-grid-overlay"></div>
+
+    <!-- CURSEUR PERSONNALISÉ CYAN -->
+    <div id="custom-cursor-dot"></div>
+    <div id="custom-cursor-ring"></div>
+
     <!-- NAVBAR FIXE -->
     <header class="top-navbar">
         <a href="#about" class="brand-logo">
@@ -37,10 +44,10 @@
     </header>
 
     <!-- =========================================
-         HERO SECTION AVEC SHOWREEL EN ARRIÈRE-PLAN
+         HERO SECTION AVEC VIDÉO FLING EN FOND
          ========================================= -->
     <section id="about" class="hero-banner">
- <div class="hero-video-bg">
+        <div class="hero-video-bg">
             <video autoplay muted loop playsinline poster="fling1.png">
                 <source src="FlingTrailer.mp4" type="video/mp4">
             </video>
@@ -83,8 +90,8 @@
         </div>
 
         <div class="hero-bottom-bar">
-            <span class="showreel-label">
-                <i class="fa-solid fa-film"></i> 
+            <span class="showreel-label" aria-label="Vidéo de présentation">
+                <i class="fa-solid fa-film"></i>
             </span>
             <a href="#projects" class="scroll-indicator">SCROLL ▼</a>
         </div>
@@ -100,7 +107,7 @@
                 <h2 class="lang-txt" data-fr="PROJETS SÉLECTIONNÉS" data-en="SELECTED PROJECTS">PROJETS SÉLECTIONNÉS</h2>
             </div>
 
-            <!-- BARRE DE FILTRES (SANS LEVEL DESIGN) -->
+            <!-- BARRE DE FILTRES -->
             <div class="filter-tabs">
                 <button class="filter-tab active" onclick="filterProjects('all', this)">
                     <span class="lang-txt" data-fr="TOUS (07)" data-en="ALL (07)">TOUS (07)</span>
@@ -279,7 +286,7 @@
     </section>
 
     <!-- =========================================
-         SECTION 03 : COMPÉTENCES
+         SECTION 03 : COMPÉTENCES & OUTILS
          ========================================= -->
     <section id="skills" class="page-section">
         <div class="container">
@@ -288,35 +295,49 @@
                 <h2 class="lang-txt" data-fr="COMPÉTENCES & OUTILS" data-en="SKILLS & TOOLS">COMPÉTENCES & OUTILS</h2>
             </div>
 
-            <div class="skills-columns">
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-gamepad"></i> DESIGN</h3>
-                    <ul>
-                        <li><strong>Game Design</strong><span>Core loop, règles, GDD, mécaniques</span></li>
-                        <li><strong>Level Design</strong><span>Blockout, pacing, signifiants, flow</span></li>
-                        <li><strong>System Design</strong><span>Équilibrage, logigrammes, économie</span></li>
-                        <li><strong>UX / UI & QA</strong><span>Lisibilité HUD, wireframes, playtests</span></li>
-                    </ul>
+            <div class="skills-accordion-stack">
+                <!-- CATÉGORIE 1 : TECH & MOTEURS -->
+                <div class="skill-group open">
+                    <button class="skill-group-header cyan" onclick="this.parentElement.classList.toggle('open')">
+                        <span>TECH & MOTEURS</span>
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                    <div class="skill-cards-grid">
+                        <div class="neon-card cyan">UNITY</div>
+                        <div class="neon-card cyan">UNREAL ENGINE</div>
+                        <div class="neon-card cyan">VS / BLUEPRINT</div>
+                        <div class="neon-card cyan">GIT / PERFORCE</div>
+                    </div>
                 </div>
 
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-code"></i> TECH & MOTEURS</h3>
-                    <ul>
-                        <li><strong>Unity</strong><span>Prototypage, physique 2D/3D, intégration</span></li>
-                        <li><strong>Unreal Engine 5</strong><span>Blockout, Blueprints, mise en scène</span></li>
-                        <li><strong>VS / Scripting</strong><span>C#, HTML/CSS/JS, bases de données</span></li>
-                        <li><strong>Git / Fork</strong><span>Travail collaboratif, gestion de versions</span></li>
-                    </ul>
+                <!-- CATÉGORIE 2 : DESIGN -->
+                <div class="skill-group open">
+                    <button class="skill-group-header magenta" onclick="this.parentElement.classList.toggle('open')">
+                        <span>DESIGN</span>
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                    <div class="skill-cards-grid">
+                        <div class="neon-card magenta">GAME DESIGN</div>
+                        <div class="neon-card magenta">LEVEL DESIGN</div>
+                        <div class="neon-card magenta">UX / UI</div>
+                        <div class="neon-card magenta">QA TEST</div>
+                        <div class="neon-card magenta">SYSTEM DESIGN</div>
+                    </div>
                 </div>
 
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-wrench"></i> OUTILS DE PRODUCTION</h3>
-                    <ul>
-                        <li><strong>Figma</strong><span>Maquettes UI, parcours, flowcharts</span></li>
-                        <li><strong>Excel</strong><span>Tables d'équilibrage et simulations</span></li>
-                        <li><strong>FL Studio</strong><span>Sound design et composition musicale</span></li>
-                        <li><strong>Photoshop / CapCut</strong><span>Assets 2D et montage de trailers</span></li>
-                    </ul>
+                <!-- CATÉGORIE 3 : OUTILS -->
+                <div class="skill-group open">
+                    <button class="skill-group-header white" onclick="this.parentElement.classList.toggle('open')">
+                        <span>OUTILS</span>
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                    <div class="skill-cards-grid">
+                        <div class="neon-card cyan">FIGMA</div>
+                        <div class="neon-card cyan">EXCEL</div>
+                        <div class="neon-card cyan">FL STUDIO</div>
+                        <div class="neon-card cyan">PHOTOSHOP</div>
+                        <div class="neon-card cyan">CAPCUT</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -401,7 +422,7 @@
     </footer>
 
     <!-- =========================================
-         MODALE DÉTAIL PROJET (TEXTES NATURELS)
+         MODALE DÉTAIL PROJET
          ========================================= -->
     <div id="project-modal" class="modal-backdrop">
         <div class="modal-box">
