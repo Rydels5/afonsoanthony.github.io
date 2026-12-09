@@ -2,725 +2,573 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Anthony Afonso — Game & Level Designer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthony AFONSO | Game & Level Designer</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- DOUBLE CURSEUR NÉON -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
+    <!-- NAVBAR FIXE -->
+    <header class="top-navbar">
+        <a href="#about" class="brand-logo">
+            <span class="brand-triangle">▼</span>
+            <span>ANTHONY AFONSO</span>
+        </a>
 
-    <!-- BARRE DE PROGRESSION -->
-    <div id="xp-bar-container"><div id="xp-bar"></div></div>
+        <nav class="nav-menu">
+            <a href="#projects" class="lang-txt" data-fr="PROJETS" data-en="PROJECTS">PROJETS</a>
+            <a href="#experience" class="lang-txt" data-fr="EXPÉRIENCE" data-en="EXPERIENCE">EXPÉRIENCE</a>
+            <a href="#skills" class="lang-txt" data-fr="COMPÉTENCES" data-en="SKILLS">COMPÉTENCES</a>
+            <a href="#about-details" class="lang-txt" data-fr="À PROPOS" data-en="ABOUT">À PROPOS</a>
+            <a href="#background" class="lang-txt" data-fr="PARCOURS" data-en="JOURNEY">PARCOURS</a>
+            <a href="#contact" class="lang-txt" data-fr="CONTACT" data-en="CONTACT">CONTACT</a>
+        </nav>
 
-    <!-- NOTIFICATION -->
-    <div id="achievement-toast">
-        <div class="toast-indicator"></div>
-        <div>
-            <h4 id="toast-title">NOTIFICATION</h4>
-            <p id="achievement-text">Action effectuée.</p>
+        <div class="nav-actions">
+            <button id="lang-toggle" class="nav-pill-btn">
+                <span id="lang-text">EN</span>
+            </button>
         </div>
-    </div>
+    </header>
 
-    <!-- BOUTONS FLOTTANTS GAUCHE -->
-    <div class="floating-socials">
-        <a href="https://www.linkedin.com/in/anthony-afonso-a9272225b/" target="_blank" class="float-btn" aria-label="LinkedIn" title="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-        <a href="STAGECV.pdf" target="_blank" class="float-btn" aria-label="CV PDF" title="Télécharger le CV (PDF)">
-            <i class="fa-solid fa-file-pdf"></i>
-        </a>
-    </div>
+    <!-- =========================================
+         HERO SECTION AVEC SHOWREEL EN ARRIÈRE-PLAN
+         ========================================= -->
+    <section id="about" class="hero-banner">
+ <div class="hero-video-bg">
+            <video autoplay muted loop playsinline poster="fling1.png">
+                <source src="FlingTrailer.mp4" type="video/mp4">
+            </video>
+            <div class="hero-vignette"></div>
+            <div class="hero-scanlines"></div>
+        </div>
 
-    <!-- DOCK FLOTTANT EN BAS -->
-    <nav id="cyber-dock">
-        <a href="#home" class="dock-item active" title="Accueil"><i class="fa-solid fa-house"></i></a>
-        <a href="#projects" class="dock-item" title="Projets"><i class="fa-solid fa-gamepad"></i></a>
-        <a href="#experience" class="dock-item" title="Expérience Pro"><i class="fa-solid fa-briefcase"></i></a>
-        <a href="#skills" class="dock-item" title="Compétences / Acquisitions"><i class="fa-solid fa-layer-group"></i></a>
-        <a href="#about-me" class="dock-item" title="À propos de moi"><i class="fa-solid fa-user"></i></a>
-        <a href="#background" class="dock-item" title="Mon Parcours"><i class="fa-solid fa-graduation-cap"></i></a>
-        <a href="#contact" class="dock-item" title="Contact"><i class="fa-solid fa-envelope"></i></a>
-        <span class="dock-divider"></span>
-        <button id="greybox-toggle" class="dock-btn" onclick="triggerBlockoutMode()" title="Basculer en vue Greybox / Blockout">
-            <i class="fa-solid fa-cube"></i>
-        </button>
-        <button id="lang-toggle" class="dock-btn" title="Changer la langue">
-            <i class="fa-solid fa-language"></i> <span id="lang-text">EN</span>
-        </button>
-    </nav>
-
-    <!-- GRILLE CYBER + LUEURS NÉON -->
-    <div class="viewport-grid"></div>
-    <div class="ambient-glow glow-cyan"></div>
-    <div class="ambient-glow glow-magenta"></div>
-    <div class="blockout-watermark">VUE GREYBOX // BLOCKOUT</div>
-
-    <main id="app-wrapper">
-
-        <!-- =========================================
-             ACCUEIL + BAC À SABLE LEVEL DESIGN
-             ========================================= -->
-        <section id="home" class="section hero-section">
-            <div class="hero-grid">
-                <div class="hero-left reveal">
-                    <h1 class="hero-title">
-                        <span class="title-white">ANTHONY</span><br>
-                        <span class="title-neon" data-text="AFONSO">AFONSO</span>
-                    </h1>
-
-                    <div class="hero-subtitle">
-                        <span class="sub-bar"></span>
-                        <span class="lang-txt" data-fr="GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER" data-en="GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER">GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER</span>
-                    </div>
-
-                    <div class="hero-intro-card">
-                        <p class="intro-lead lang-txt" data-fr="Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur." data-en="Game Design student at ISART Digital Paris with a background in software development (BTS SIO SLAM), I design game systems, levels, and interfaces crafted for player enjoyment and clarity.">
-                            Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur.
-                        </p>
-                        <div class="intro-availability">
-                            <i class="fa-solid fa-calendar-check"></i>
-                            <span class="lang-txt" data-fr="À la recherche d'un <strong>stage de février à avril 2027</strong> et d'une <strong>alternance à partir de septembre 2027</strong>." data-en="Looking for an <strong>internship from February to April 2027</strong> and a <strong>work-study program starting September 2027</strong>.">
-                                À la recherche d'un <strong>stage de février à avril 2027</strong> et d'une <strong>alternance à partir de septembre 2027</strong>.
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn-cyber-primary">
-                            <span class="lang-txt" data-fr="VOIR MES PROJETS" data-en="VIEW MY PROJECTS">VOIR MES PROJETS</span>
-                            <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                        <a href="STAGECV.pdf" target="_blank" class="btn-cyber-secondary">
-                            <i class="fa-solid fa-file-pdf"></i>
-                            <span class="lang-txt" data-fr="CV (PDF)" data-en="RESUME (PDF)">CV (PDF)</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- BAC À SABLE INTERACTIF DE LEVEL DESIGN -->
-                <div class="hero-right reveal">
-                    <div class="sandbox-card" id="sandbox-wrapper">
-                        <div class="sandbox-topbar">
-                            <div class="sandbox-title">
-                                <span class="live-dot"></span>
-                                <span class="lang-txt" data-fr="BAC À SABLE LEVEL DESIGN" data-en="LEVEL DESIGN SANDBOX">BAC À SABLE LEVEL DESIGN</span>
-                            </div>
-                            <div class="sandbox-controls">
-                                <div class="speed-switcher" title="Vitesse de simulation du cube">
-                                    <button class="speed-btn" data-speed="0.5" onclick="setSimSpeed(0.5, this)">0.5x</button>
-                                    <button class="speed-btn active" data-speed="1" onclick="setSimSpeed(1, this)">1x</button>
-                                    <button class="speed-btn" data-speed="1.5" onclick="setSimSpeed(1.5, this)">1.5x</button>
-                                </div>
-                                <button class="sandbox-btn" id="toggle-sound-btn" onclick="toggleSandboxSound()" title="Activer/Couper le son">
-                                    <i class="fa-solid fa-volume-high" id="sound-icon"></i>
-                                </button>
-                                <button class="sandbox-btn" onclick="respawnRunner()" title="Relancer le test depuis le départ">
-                                    <i class="fa-solid fa-rotate-right"></i> RESET
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- BARRE D'OUTILS LEVEL DESIGN -->
-                        <div class="ld-toolbar">
-                            <div class="ld-tools-group">
-                                <button class="ld-tool-btn active" data-tool="platform" onclick="selectLdTool('platform', this)" title="Placer une plateforme en hauteur">
-                                    <i class="fa-solid fa-minus"></i> PLATFORM
-                                </button>
-                                <button class="ld-tool-btn" data-tool="pad" onclick="selectLdTool('pad', this)" title="Placer un tremplin (Jump Pad)">
-                                    <i class="fa-solid fa-arrow-up"></i> JUMP PAD
-                                </button>
-                                <button class="ld-tool-btn" data-tool="orb" onclick="selectLdTool('orb', this)" title="Placer une orbe de Dash aérien">
-                                    <i class="fa-solid fa-bolt"></i> DASH ORB
-                                </button>
-                                <button class="ld-tool-btn" data-tool="slowzone" onclick="selectLdTool('slowzone', this)" title="Placer une zone qui ralentit le cube">
-                                    <i class="fa-solid fa-hourglass-half"></i> SLOW ZONE
-                                </button>
-                                <button class="ld-tool-btn" data-tool="killzone" onclick="selectLdTool('killzone', this)" title="Placer une Killzone (Mort & Respawn)">
-                                    <i class="fa-solid fa-skull"></i> KILLZONE
-                                </button>
-                                <button class="ld-tool-btn" data-tool="erase" onclick="selectLdTool('erase', this)" title="Effacer un élément">
-                                    <i class="fa-solid fa-eraser"></i>
-                                </button>
-                            </div>
-                            <div class="ld-presets-group">
-                                <button class="ld-preset-btn" onclick="loadLdPattern('multipath', this)" title="Parcours à deux routes">2 ROUTES</button>
-                                <button class="ld-preset-btn" onclick="loadLdPattern('skybridge', this)" title="Parcours aérien">SKY PATH</button>
-                                <button class="ld-preset-btn active" onclick="loadLdPattern('clear', this)" title="Vider la grille">VIDER</button>
-                            </div>
-                        </div>
-
-                        <div class="sandbox-canvas-box">
-                            <canvas id="gd-sandbox-canvas"></canvas>
-                            
-                            <!-- COMPTEUR DE RESPAWNS -->
-                            <div class="ld-live-metrics" style="justify-content: flex-end;">
-                                <div class="metric-pill">
-                                    <span>RESPAWNS :</span>
-                                    <strong id="ld-death-count" class="death-counter">0</strong>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="sandbox-footer">
-                            <span class="lang-txt" data-fr="<i class='fa-solid fa-mouse-pointer'></i> <strong>Cliquez sur la grille</strong> pour placer vos éléments (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)" data-en="<i class='fa-solid fa-mouse-pointer'></i> <strong>Click on the grid</strong> to place elements (use <strong>0.5x</strong> or <strong>SLOW ZONE</strong> to slow down the cube)"><i class="fa-solid fa-mouse-pointer"></i> <strong>Cliquez sur la grille</strong> pour placer vos éléments (utilisez <strong>0.5x</strong> ou <strong>SLOW ZONE</strong> pour ralentir le cube)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================
-             SECTION 01 : PROJETS (GRILLE + CARTE 3D)
-             ========================================= -->
-        <section id="projects" class="section">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">01 // PORTFOLIO</span>
-                    <h2 class="lang-txt" data-fr="JEUX & ÉTUDES DE CAS" data-en="GAMES & CASE STUDIES">JEUX & ÉTUDES DE CAS</h2>
-                </div>
-                <div class="view-switcher">
-                    <button class="view-btn active" id="btn-view-grid" onclick="switchProjectView('grid')">
-                        <i class="fa-solid fa-table-cells-large"></i> <span class="lang-txt" data-fr="VUE GRILLE" data-en="GRID VIEW">VUE GRILLE</span>
-                    </button>
-                    <button class="view-btn" id="btn-view-3d" onclick="switchProjectView('3d')">
-                        <i class="fa-solid fa-cube"></i> <span class="lang-txt" data-fr="CARTE 3D" data-en="3D MAP">CARTE 3D</span>
-                    </button>
-                </div>
+        <div class="hero-container">
+            <div class="availability-pill">
+                <span class="status-dot"></span>
+                <span class="lang-txt" data-fr="DISPONIBLE — STAGE FÉV-AVRIL 2027 • ALTERNANCE SEPT 2027" data-en="AVAILABLE — INTERNSHIP FEB-APR 2027 • WORK-STUDY SEPT 2027">
+                    DISPONIBLE — STAGE FÉV-AVRIL 2027 • ALTERNANCE SEPT 2027
+                </span>
             </div>
 
-            <!-- VUE GRILLE (7 PROJETS) -->
-            <div id="projects-grid-wrapper" class="reveal">
-                <div class="filter-bar">
-                    <button class="filter-btn active" onclick="filterProjects('all', this)">TOUS (7)</button>
-                    <button class="filter-btn" onclick="filterProjects('solo', this)">SOLO (3)</button>
-                    <button class="filter-btn" onclick="filterProjects('team', this)">ÉQUIPE (4)</button>
-                    <button class="filter-btn" onclick="filterProjects('ld', this)">LEVEL DESIGN</button>
-                </div>
+            <p class="hero-kicker">GAME DESIGNER • LEVEL DESIGNER • UX DESIGNER</p>
 
-                <div class="projects-grid">
-                    <!-- PROJET 1 : SYNERGY OS -->
-                    <article class="project-card" data-tags="solo ld" onclick="openModal('modal-synergy')">
-                        <div class="card-thumb">
-                            <img src="synergy1.png" alt="Synergy OS" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag solo">SOLO</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">PUZZLE / OS SIMULATOR</span>
-                                <span class="card-engine">UNITY</span>
-                            </div>
-                            <h3>SYNERGY OS v95.0</h3>
-                            <p class="lang-txt" data-fr="Exploration d'un open-space labyrinthique qui grandi de jours en jours avec une gestion d'une jauge de burn-out." data-en="Exploration of a labyrinthine open-space that grows day by day with the management of a burnout gauge.">Exploration d'un open-space labyrinthique qui grandi de jours en jours avec une gestion d'une jauge de burn-out.</p>
-                            <div class="card-roles"><span>Game Design</span><span>Level Design</span><span>UX / UI</span><span>3C</span></div>
-                        </div>
-                    </article>
+            <h1 class="hero-main-title">
+                ANTHONY<br>AFONSO
+            </h1>
 
-                    <!-- PROJET 2 : FLING -->
-                    <article class="project-card" data-tags="team ld" onclick="openModal('modal-fling')">
-                        <div class="card-thumb">
-                            <img src="fling1.png" alt="Fling" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag team">ÉQUIPE</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">PLATEFORME 2.5D</span>
-                                <span class="card-engine">UNITY</span>
-                            </div>
-                            <h3>FLING</h3>
-                            <p class="lang-txt" data-fr="Plateformer 2.5d avec une mécanique de possession d'objets et Level Design itératif." data-en="2.5D platformer with an object possession mechanic and iterative Level Design.">Plateformer 2.5d avec une mécanique de possession d'objets et Level Design itératif.</p>
-                            <div class="card-roles"><span>Level Design</span><span>Greyboxing</span><span>Game Design</span></div>
-                        </div>
-                    </article>
+            <p class="hero-lead lang-txt" 
+               data-fr="Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur." 
+               data-en="Game Design student at ISART Digital Paris with an initial background in software development (BTS SIO SLAM), I design game systems, levels, and interfaces crafted for player enjoyment and clarity.">
+                Étudiant en Game Design à ISART Digital Paris avec un parcours initial en développement informatique (BTS SIO SLAM), je conçois des systèmes de jeu, des niveaux et des interfaces pensés pour le plaisir et la lisibilité du joueur.
+            </p>
 
-                    <!-- PROJET 3 : KENJIRO -->
-                    <article class="project-card" data-tags="solo" onclick="openModal('modal-kenjiro')">
-                        <div class="card-thumb">
-                            <img src="kenjiro.png" alt="Kenjiro" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag solo">SOLO</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">ONE-BUTTON FIGHTING</span>
-                                <span class="card-engine">UNITY</span>
-                            </div>
-                            <h3>KENJIRO</h3>
-                            <p class="lang-txt" data-fr="Duel de samouraïs à un seul bouton : profondeur tactique créée par des fenêtres de frames strictes." data-en="One-button samurai duel: tactical depth achieved through strict frame windows.">Duel de samouraïs à un seul bouton : profondeur tactique créée par des fenêtres de frames strictes.</p>
-                            <div class="card-roles"><span>System Design</span><span>Frame Data</span><span>3C</span></div>
-                        </div>
-                    </article>
+            <div class="hero-cta-row">
+                <a href="#projects" class="btn-solid-red">
+                    <span class="lang-txt" data-fr="DÉCOUVRIR MES JEUX ↓" data-en="EXPLORE MY GAMES ↓">DÉCOUVRIR MES JEUX ↓</span>
+                </a>
+                <a href="STAGECV.pdf" target="_blank" class="btn-outline-dark">
+                    <i class="fa-regular fa-file-pdf"></i>
+                    <span class="lang-txt" data-fr="TÉLÉCHARGER LE CV" data-en="DOWNLOAD RESUME">TÉLÉCHARGER LE CV</span>
+                </a>
+                <a href="https://www.linkedin.com/in/anthony-afonso-a9272225b/" target="_blank" class="btn-square-icon" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
 
-                    <!-- PROJET 4 : DUSKED -->
-                    <article class="project-card" data-tags="team ld" onclick="openModal('modal-dusked')">
-                        <div class="card-thumb">
-                            <img src="dusked1.png" alt="Dusked" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag team">ÉQUIPE</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">JEU DE RYTHME / ACTION</span>
-                                <span class="card-engine">UNITY</span>
-                            </div>
-                            <h3>DUSKED</h3>
-                            <p class="lang-txt" data-fr="Jeu de rythme demandant de la précision et de la mémoire." data-en="Rhythm game requiring precision and memory.">Jeu de rythme demandant de la précision et de la mémoire.</p>
-                            <div class="card-roles"><span>Game Design</span><span>Level Design</span><span>Intégration</span></div>
-                        </div>
-                    </article>
+        <div class="hero-bottom-bar">
+            <span class="showreel-label">
+                <i class="fa-solid fa-film"></i> 
+            </span>
+            <a href="#projects" class="scroll-indicator">SCROLL ▼</a>
+        </div>
+    </section>
 
-                    <!-- PROJET 5 : KILLER SHARK -->
-                    <article class="project-card" data-tags="team" onclick="openModal('modal-killer')">
-                        <div class="card-thumb">
-                            <img src="killer1.png" alt="Killer Shark" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag team">ÉQUIPE</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">ACTION / BRAWLER</span>
-                                <span class="card-engine">UNITY</span>
-                            </div>
-                            <h3>KILLER SHARK FROM OUTER SPACE</h3>
-                            <p class="lang-txt" data-fr="Brawler nerveux axé sur le Dash et l'impact des coups." data-en="Fast-paced brawler focused on Dash mechanics and hit impact.">Brawler nerveux axé sur le Dash et l'impact des coups.</p>
-                            <div class="card-roles"><span>Combat Design</span><span>Game Feel</span><span>Juice</span></div>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 6 : MOON PACT -->
-                    <article class="project-card" data-tags="team" onclick="openModal('modal-moonpact')">
-                        <div class="card-thumb">
-                            <img src="moonpact1.png" alt="Moon Pact" onerror="this.style.display='none'">
-                            <div class="card-overlay-play"><i class="fa-solid fa-play"></i></div>
-                            <span class="card-tag team">ÉQUIPE</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">JEU DE PLATEAU</span>
-                                <span class="card-engine lang-txt" data-fr="PROTOTYPAGE ET CRÉATION" data-en="PROTOTYPING & CREATION">PROTOTYPAGE ET CRÉATION</span>
-                            </div>
-                            <h3>MOON PACT</h3>
-                            <p class="lang-txt" data-fr="Jeu de plateau stratégique en miroir sous l'influence de la lune." data-en="Strategic mirror board game under the influence of the moon.">Jeu de plateau stratégique en miroir sous l'influence de la lune.</p>
-                            <div class="card-roles"><span>System Design</span><span>Équilibrage</span><span>Playtests</span></div>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 7 : UE5 -->
-                    <article class="project-card locked" data-tags="solo ld" onclick="openModal('modal-ue5')">
-                        <div class="card-thumb">
-                            <div class="locked-placeholder"><i class="fa-solid fa-lock"></i></div>
-                            <span class="card-tag solo">EN COURS</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-meta-row">
-                                <span class="card-genre">PROTOTYPE NON DÉVOILÉ</span>
-                                <span class="card-engine">UNREAL ENGINE 5</span>
-                            </div>
-                            <h3>PROJET SOLO UE5</h3>
-                            <p class="lang-txt" data-fr="Développement solo sous Unreal Engine 5 : prototypage 3C, Blueprints et architecture Level Design." data-en="Solo development in Unreal Engine 5: 3C prototyping, Blueprints, and Level Design architecture.">Développement solo sous Unreal Engine 5 : prototypage 3C, Blueprints et architecture Level Design.</p>
-                            <div class="card-roles"><span>Unreal Engine 5</span><span>Level Design</span><span>3C</span></div>
-                        </div>
-                    </article>
-                </div>
+    <!-- =========================================
+         SECTION 01 : PROJETS
+         ========================================= -->
+    <section id="projects" class="page-section">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-num">01 // PORTFOLIO</span>
+                <h2 class="lang-txt" data-fr="PROJETS SÉLECTIONNÉS" data-en="SELECTED PROJECTS">PROJETS SÉLECTIONNÉS</h2>
             </div>
 
-            <!-- VUE 3D INTERACTIVE -->
-            <div id="projects-3d-wrapper" style="display: none;">
-                <div id="cyber-ui">
-                    <div class="cyber-hud-top">
-                        <div class="cyber-telemetry">
-                            <span class="status-tag"><i class="fa-solid fa-gamepad"></i> SÉLECTION DES PROJETS (7)</span>
-                        </div>
-                        <div class="cyber-reticle">
-                            <div class="cyber-image-preview" id="cyber-image-container" style="display: none;">
-                                <img id="cyber-hud-image" src="" alt="Aperçu du projet">
-                            </div>
-                            <div id="cyber-target-cat">SÉLECTIONNEZ UN PROJET</div>
-                            <div id="cyber-target-name">SURVOLEZ UN CRISTAL</div>
-                            <div id="cyber-target-team" style="display: none;"></div>
-                            <div id="cyber-target-roles" class="cyber-roles-container"></div>
-                        </div>
+            <!-- BARRE DE FILTRES (SANS LEVEL DESIGN) -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterProjects('all', this)">
+                    <span class="lang-txt" data-fr="TOUS (07)" data-en="ALL (07)">TOUS (07)</span>
+                </button>
+                <button class="filter-tab" onclick="filterProjects('solo', this)">
+                    <span class="lang-txt" data-fr="SOLO (03)" data-en="SOLO (03)">SOLO (03)</span>
+                </button>
+                <button class="filter-tab" onclick="filterProjects('team', this)">
+                    <span class="lang-txt" data-fr="ÉQUIPE (04)" data-en="TEAM (04)">ÉQUIPE (04)</span>
+                </button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- 1. SYNERGY OS -->
+                <article class="project-card" data-tags="solo" onclick="openModal('modal-synergy')">
+                    <div class="card-media">
+                        <img src="synergy1.png" alt="Synergy OS v95.0">
+                        <span class="badge solo">SOLO</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
                     </div>
-                    
-                    <div class="cyber-hud-bottom">
-                        <div class="quick-node-selector">
-                            <button class="node-chip" onclick="triggerNodeFly('modal-synergy')">01. SYNERGY OS</button>
-                            <button class="node-chip" onclick="triggerNodeFly('modal-fling')">02. FLING</button>
-                            <button class="node-chip" onclick="triggerNodeFly('modal-kenjiro')">03. KENJIRO</button>
-                            <button class="node-chip" onclick="triggerNodeFly('modal-dusked')">04. DUSKED</button>
-                            <button class="node-chip" onclick="triggerNodeFly('modal-killer')">05. KILLER SHARK</button>
-                            <button class="node-chip" onclick="triggerNodeFly('modal-moonpact')">06. MOON PACT</button>
-                            <button class="node-chip locked" onclick="triggerNodeFly('modal-ue5')">07. PROJET UE5</button>
-                        </div>
-                        <div id="cyber-controls-hint">
-                            <span><i class="fa-solid fa-arrows-up-down-left-right"></i> GLISSER : ORBITER</span>
-                            <span><i class="fa-solid fa-arrow-pointer"></i> CLIC : OUVRIR</span>
+                    <div class="card-info">
+                        <span class="card-cat">PUZZLE / OS SIMULATOR • UNITY</span>
+                        <h3>SYNERGY OS v95.0</h3>
+                        <p class="lang-txt" data-fr="Simulation bureaucratique dystopique dans un OS rétro où il faut gérer son taux de burn-out." data-en="Dystopian corporate simulation inside a retro OS where you must manage your burnout gauge.">Simulation bureaucratique dystopique dans un OS rétro où il faut gérer son taux de burn-out.</p>
+                        <div class="card-tags">
+                            <span>GAME DESIGN</span><span>SYSTEM</span><span>UX</span><span>3C</span>
                         </div>
                     </div>
-                </div>
-                <div id="cyberspace-container"></div>
-            </div>
-        </section>
+                </article>
 
-        <!-- =========================================
-             SECTION 02 : EXPÉRIENCE PRO
-             ========================================= -->
-        <section id="experience" class="section">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">02 // EXPÉRIENCE PRO</span>
-                    <h2 class="lang-txt" data-fr="EXPÉRIENCE PRO" data-en="WORK EXPERIENCE">EXPÉRIENCE PRO</h2>
-                </div>
-            </div>
-
-            <div class="exp-card reveal" onclick="openModal('modal-babasport')">
-                <div class="exp-meta">
-                    <span class="exp-date">2026</span>
-                    <span class="exp-company">Babasport</span>
-                    <span class="exp-badge lang-txt" data-fr="Stage Game Design" data-en="Game Design Intern">Stage Game Design</span>
-                </div>
-                <div class="exp-details">
-                    <h3 class="lang-txt" data-fr="Stage Game Design — Babasport" data-en="Game Design Internship — Babasport">
-                        Stage Game Design — Babasport
-                    </h3>
-                    <p class="lang-txt" data-fr="Découverte du milieu professionnel. Cliquez pour voir mes créations et documents de stage." data-en="Discovery of the professional environment. Click to view my internship creations and documents.">
-                        Découverte du milieu professionnel. Cliquez pour voir mes créations et documents de stage.
-                    </p>
-                    <span class="exp-cta lang-txt" data-fr="VOIR MES RÉALISATIONS (BORDEAUX & LILLE) →" data-en="VIEW MY WORK (BORDEAUX & LILLE) →">VOIR MES RÉALISATIONS (BORDEAUX & LILLE) →</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================
-             SECTION 03 : COMPÉTENCES / ACQUISITIONS
-             ========================================= -->
-        <section id="skills" class="section">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">03 // COMPÉTENCES</span>
-                    <h2 class="lang-txt" data-fr="COMPÉTENCES / ACQUISITIONS" data-en="SKILLS / ACQUISITIONS">COMPÉTENCES / ACQUISITIONS</h2>
-                </div>
-            </div>
-
-            <div class="skills-grid reveal">
-                <!-- PILIER 1 : TECH & MOTEURS -->
-                <div class="skill-pillar">
-                    <div class="pillar-header">
-                        <i class="fa-solid fa-code"></i>
-                        <h3>TECH & MOTEURS</h3>
+                <!-- 2. FLING -->
+                <article class="project-card" data-tags="team" onclick="openModal('modal-fling')">
+                    <div class="card-media">
+                        <img src="fling1.png" alt="Fling">
+                        <span class="badge team" data-fr="ÉQUIPE" data-en="TEAM">ÉQUIPE</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
                     </div>
-                    <div class="skill-badges-wrap">
-                        <span class="skill-chip">UNITY</span>
-                        <span class="skill-chip">UNREAL ENGINE</span>
-                        <span class="skill-chip">VS / BLUEPRINT</span>
-                        <span class="skill-chip">GIT / PERFORCE</span>
-                    </div>
-                </div>
-
-                <!-- PILIER 2 : DESIGN -->
-                <div class="skill-pillar">
-                    <div class="pillar-header">
-                        <i class="fa-solid fa-compass-drafting"></i>
-                        <h3>DESIGN</h3>
-                    </div>
-                    <div class="skill-badges-wrap">
-                        <span class="skill-chip">GAME DESIGN</span>
-                        <span class="skill-chip">LEVEL DESIGN</span>
-                        <span class="skill-chip">UX / UI</span>
-                        <span class="skill-chip">QA TEST</span>
-                        <span class="skill-chip">SYSTEM DESIGN</span>
-                    </div>
-                </div>
-
-                <!-- PILIER 3 : OUTILS -->
-                <div class="skill-pillar">
-                    <div class="pillar-header">
-                        <i class="fa-solid fa-toolbox"></i>
-                        <h3>OUTILS</h3>
-                    </div>
-                    <div class="skill-badges-wrap">
-                        <span class="skill-chip">FIGMA</span>
-                        <span class="skill-chip">EXCEL</span>
-                        <span class="skill-chip">FL STUDIO</span>
-                        <span class="skill-chip">PHOTOSHOP</span>
-                        <span class="skill-chip">CAPCUT</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================
-             SECTION 04 : À PROPOS DE MOI
-             ========================================= -->
-        <section id="about-me" class="section">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">04 // INSPIRATIONS</span>
-                    <h2 class="lang-txt" data-fr="À PROPOS DE MOI" data-en="ABOUT ME">À PROPOS DE MOI</h2>
-                </div>
-            </div>
-
-            <div class="favorites-grid reveal">
-                <!-- JEUX PRÉFÉRÉS -->
-                <div class="fav-pillar">
-                    <div class="fav-header">
-                        <div class="fav-icon cyan"><i class="fa-solid fa-gamepad"></i></div>
-                        <div>
-                            <h3 class="lang-txt" data-fr="MES JEUX PRÉFÉRÉS" data-en="FAVORITE VIDEO GAMES">MES JEUX PRÉFÉRÉS</h3>
-                            <span class="fav-sub lang-txt" data-fr="Références & inspirations Game Design" data-en="Game Design references & inspirations">Références & inspirations Game Design</span>
+                    <div class="card-info">
+                        <span class="card-cat">PLATEFORME 2.5D • UNITY</span>
+                        <h3>FLING</h3>
+                        <p class="lang-txt" data-fr="Jeu de plateforme basé sur la possession d'objets sphériques et la fluidité de déplacement." data-en="Platformer built around possessing round objects and maintaining movement flow.">Jeu de plateforme basé sur la possession d'objets sphériques et la fluidité de déplacement.</p>
+                        <div class="card-tags">
+                            <span>LEVEL DESIGN</span><span>GAME DESIGN</span><span>INTÉGRATION</span>
                         </div>
                     </div>
-                    <ul class="fav-list">
-                        <li><span class="fav-num">01</span><span class="fav-name">NieR:Automata</span></li>
-                        <li><span class="fav-num">02</span><span class="fav-name">Final Fantasy VII</span></li>
-                        <li><span class="fav-num">03</span><span class="fav-name">Resident Evil 4</span></li>
-                        <li><span class="fav-num">04</span><span class="fav-name">Persona 5 Royal</span></li>
-                        <li><span class="fav-num">05</span><span class="fav-name">Jak II</span></li>
-                        <li><span class="fav-num">06</span><span class="fav-name">Lost Judgment</span></li>
-                        <li><span class="fav-num">07</span><span class="fav-name">Beyond Good & Evil</span></li>
-                        <li><span class="fav-num">08</span><span class="fav-name">Immortality</span></li>
-                        <li><span class="fav-num">09</span><span class="fav-name">Alan Wake 2</span></li>
-                        <li><span class="fav-num">10</span><span class="fav-name">Metaphor: ReFantazio</span></li>
+                </article>
+
+                <!-- 3. KENJIRO -->
+                <article class="project-card" data-tags="solo" onclick="openModal('modal-kenjiro')">
+                    <div class="card-media">
+                        <img src="kenjiro.png" alt="Kenjiro">
+                        <span class="badge solo">SOLO</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">ONE-BUTTON FIGHTING • UNITY / C#</span>
+                        <h3>KENJIRO</h3>
+                        <p class="lang-txt" data-fr="Duels de samouraïs en 1v1 jouables avec une seule touche, centrés sur la lecture et le timing." data-en="1v1 samurai duels playable with a single button, focused on reading your opponent and timing.">Duels de samouraïs en 1v1 jouables avec une seule touche, centrés sur la lecture et le timing.</p>
+                        <div class="card-tags">
+                            <span>GAME DESIGN</span><span>SYSTEM DESIGN</span><span>C#</span><span>3C</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. DUSKED -->
+                <article class="project-card" data-tags="team" onclick="openModal('modal-dusked')">
+                    <div class="card-media">
+                        <img src="dusked1.png" alt="Dusked">
+                        <span class="badge team" data-fr="ÉQUIPE" data-en="TEAM">ÉQUIPE</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">ACTION / RYTHME • UNITY</span>
+                        <h3>DUSKED</h3>
+                        <p class="lang-txt" data-fr="Protégez Luna des ombres de ses traumatismes en synchronisant vos attaques sur la musique." data-en="Protect Luna from shadows of her past traumas by syncing your attacks to the beat.">Protégez Luna des ombres de ses traumatismes en synchronisant vos attaques sur la musique.</p>
+                        <div class="card-tags">
+                            <span>GAME DESIGN</span><span>LEVEL DESIGN</span><span>INTÉGRATION</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. KILLER SHARK -->
+                <article class="project-card" data-tags="team" onclick="openModal('modal-killer')">
+                    <div class="card-media">
+                        <img src="killer1.png" alt="Killer Shark">
+                        <span class="badge team" data-fr="ÉQUIPE" data-en="TEAM">ÉQUIPE</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">ACTION / BRAWLER • UNITY</span>
+                        <h3>KILLER SHARK FROM OUTER SPACE</h3>
+                        <p class="lang-txt" data-fr="Brawler nerveux dans la peau d'un requin cybernétique animé par la vengeance." data-en="Fast-paced brawler playing as a cybernetic shark driven by vengeance.">Brawler nerveux dans la peau d'un requin cybernétique animé par la vengeance.</p>
+                        <div class="card-tags">
+                            <span>COMBAT DESIGN</span><span>GAME FEEL</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. MOON PACT -->
+                <article class="project-card" data-tags="team" onclick="openModal('modal-moonpact')">
+                    <div class="card-media">
+                        <img src="moonpact1.png" alt="Moon Pact">
+                        <span class="badge team" data-fr="ÉQUIPE" data-en="TEAM">ÉQUIPE</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">BOARD GAME • PHYSIQUE</span>
+                        <h3>MOON PACT</h3>
+                        <p class="lang-txt" data-fr="Jeu de plateau stratégique en miroir rythmé par les cycles de la lune." data-en="Strategic mirror board game paced by the cycles of the moon.">Jeu de plateau stratégique en miroir rythmé par les cycles de la lune.</p>
+                        <div class="card-tags">
+                            <span>GAME DESIGN</span><span>ÉQUILIBRAGE</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. SPEC WAR -->
+                <article class="project-card" data-tags="team" onclick="openModal('modal-shapeshooter')">
+                    <div class="card-media">
+                        <img src="shape1.png" alt="Spec War">
+                        <span class="badge team" data-fr="ÉQUIPE" data-en="TEAM">ÉQUIPE</span>
+                        <div class="hover-cta"><i class="fa-solid fa-play"></i> <span class="lang-txt" data-fr="VOIR LE PROJET" data-en="VIEW PROJECT">VOIR LE PROJET</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">SHOOTER MOBILE • UNITY</span>
+                        <h3>SPEC WAR</h3>
+                        <p class="lang-txt" data-fr="Shooter isométrique nerveux conçu pour mobile avec boucle de progression free-to-play." data-en="Fast-paced isometric shooter built for mobile with a free-to-play progression loop.">Shooter isométrique nerveux conçu pour mobile avec boucle de progression free-to-play.</p>
+                        <div class="card-tags">
+                            <span>GAME DESIGN</span><span>ÉCONOMIE</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. PROJET UE5 (SOLO) -->
+                <article class="project-card" data-tags="solo" onclick="openModal('modal-ue5')">
+                    <div class="card-media locked-media">
+                        <i class="fa-solid fa-lock"></i>
+                        <span class="badge solo">SOLO</span>
+                        <div class="hover-cta"><i class="fa-solid fa-eye"></i> <span class="lang-txt" data-fr="EN COURS" data-en="IN PROGRESS">EN COURS</span></div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-cat">UNREAL ENGINE 5 • EN DÉVELOPPEMENT</span>
+                        <h3>PROJET NON DÉVOILÉ</h3>
+                        <p class="lang-txt" data-fr="Prototype solo actuellement en production sous Unreal Engine 5." data-en="Solo prototype currently in production in Unreal Engine 5.">Prototype solo actuellement en production sous Unreal Engine 5.</p>
+                        <div class="card-tags">
+                            <span>UE5</span><span>LEVEL DESIGN</span><span>3C</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 02 : EXPÉRIENCE PRO
+         ========================================= -->
+    <section id="experience" class="page-section dark-alt">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-num">02 // EXPÉRIENCE</span>
+                <h2 class="lang-txt" data-fr="EXPÉRIENCE PROFESSIONNELLE" data-en="WORK EXPERIENCE">EXPÉRIENCE PROFESSIONNELLE</h2>
+            </div>
+
+            <div class="exp-banner" onclick="openModal('modal-babasport')">
+                <div class="exp-left">
+                    <span class="exp-year">2026</span>
+                    <h3>BABASPORT</h3>
+                    <span class="exp-pill">STAGE GAME DESIGN</span>
+                </div>
+                <div class="exp-right">
+                    <h4 class="lang-txt" data-fr="Conception de parcours d'enquête urbains (Cluedo Universel)" data-en="Urban Investigation Trail Design (Universal Cluedo)">Conception de parcours d'enquête urbains (Cluedo Universel)</h4>
+                    <p class="lang-txt" data-fr="Repérage virtuel des villes, design des énigmes sur le terrain et mise en page autonome des livrets joueurs pour Bordeaux et Lille." data-en="Virtual city scouting, on-site puzzle design, and autonomous layout of player booklets for Bordeaux and Lille.">Repérage virtuel des villes, design des énigmes sur le terrain et mise en page autonome des livrets joueurs pour Bordeaux et Lille.</p>
+                    <span class="exp-link"><span class="lang-txt" data-fr="CONSULTER LES LIVRETS (PDF)" data-en="VIEW BOOKLETS (PDF)">CONSULTER LES LIVRETS (PDF)</span> →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 03 : COMPÉTENCES
+         ========================================= -->
+    <section id="skills" class="page-section">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-num">03 // ARSENAL</span>
+                <h2 class="lang-txt" data-fr="COMPÉTENCES & OUTILS" data-en="SKILLS & TOOLS">COMPÉTENCES & OUTILS</h2>
+            </div>
+
+            <div class="skills-columns">
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-gamepad"></i> DESIGN</h3>
+                    <ul>
+                        <li><strong>Game Design</strong><span>Core loop, règles, GDD, mécaniques</span></li>
+                        <li><strong>Level Design</strong><span>Blockout, pacing, signifiants, flow</span></li>
+                        <li><strong>System Design</strong><span>Équilibrage, logigrammes, économie</span></li>
+                        <li><strong>UX / UI & QA</strong><span>Lisibilité HUD, wireframes, playtests</span></li>
                     </ul>
                 </div>
 
-                <!-- FILMS PRÉFÉRÉS -->
-                <div class="fav-pillar">
-                    <div class="fav-header">
-                        <div class="fav-icon magenta"><i class="fa-solid fa-film"></i></div>
-                        <div>
-                            <h3 class="lang-txt" data-fr="MES FILMS PRÉFÉRÉS" data-en="FAVORITE MOVIES">MES FILMS PRÉFÉRÉS</h3>
-                            <span class="fav-sub lang-txt" data-fr="Mise en scène, atmosphère & narration" data-en="Directing, atmosphere & storytelling">Mise en scène, atmosphère & narration</span>
-                        </div>
-                    </div>
-                    <ul class="fav-list cinema-list">
-                        <li><span class="fav-num">01</span><span class="fav-name">Memories of Murder</span></li>
-                        <li><span class="fav-num">02</span><span class="fav-name">Princess Mononoke</span></li>
-                        <li><span class="fav-num">03</span><span class="fav-name">The Shining</span></li>
-                        <li><span class="fav-num">04</span><span class="fav-name">Pulp Fiction</span></li>
-                        <li><span class="fav-num">05</span><span class="fav-name">Raw (Grave)</span></li>
-                        <li><span class="fav-num">06</span><span class="fav-name">Alien</span></li>
-                        <li><span class="fav-num">07</span><span class="fav-name">The Nightmare Before Christmas</span></li>
-                        <li><span class="fav-num">08</span><span class="fav-name">The Elephant Man</span></li>
-                        <li><span class="fav-num">09</span><span class="fav-name">The Ring</span></li>
-                        <li><span class="fav-num">10</span><span class="fav-name">Star Wars : La Revanche des Sith</span></li>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-code"></i> TECH & MOTEURS</h3>
+                    <ul>
+                        <li><strong>Unity</strong><span>Prototypage, physique 2D/3D, intégration</span></li>
+                        <li><strong>Unreal Engine 5</strong><span>Blockout, Blueprints, mise en scène</span></li>
+                        <li><strong>VS / Scripting</strong><span>C#, HTML/CSS/JS, bases de données</span></li>
+                        <li><strong>Git / Fork</strong><span>Travail collaboratif, gestion de versions</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-wrench"></i> OUTILS DE PRODUCTION</h3>
+                    <ul>
+                        <li><strong>Figma</strong><span>Maquettes UI, parcours, flowcharts</span></li>
+                        <li><strong>Excel</strong><span>Tables d'équilibrage et simulations</span></li>
+                        <li><strong>FL Studio</strong><span>Sound design et composition musicale</span></li>
+                        <li><strong>Photoshop / CapCut</strong><span>Assets 2D et montage de trailers</span></li>
                     </ul>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- =========================================
-             SECTION 05 : MON PARCOURS
-             ========================================= -->
-        <section id="background" class="section">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">05 // FORMATION</span>
-                    <h2 class="lang-txt" data-fr="MON PARCOURS" data-en="MY BACKGROUND">MON PARCOURS</h2>
+    <!-- =========================================
+         SECTION 04 : À PROPOS & PARCOURS
+         ========================================= -->
+    <section id="about-details" class="page-section dark-alt">
+        <div class="container two-col-about">
+            <div>
+                <div class="sec-head">
+                    <span class="sec-num">04 // PROFIL</span>
+                    <h2 class="lang-txt" data-fr="À PROPOS" data-en="ABOUT ME">À PROPOS</h2>
                 </div>
+                <p class="about-p lang-txt" 
+                   data-fr="Profil hybride : De solides bases en développement (BTS SIO SLAM) évoluant vers une spécialisation créative en Game Design à ISART Digital Paris." 
+                   data-en="Hybrid profile: Strong development background (BTS SIO SLAM) evolving into a creative specialization in Game Design at ISART Digital Paris.">
+                    Profil hybride : De solides bases en développement (BTS SIO SLAM) évoluant vers une spécialisation créative en Game Design à ISART Digital Paris.
+                </p>
+                <p class="about-p lang-txt" 
+                   data-fr="Mes créations sont nourries par des œuvres vidéoludiques majeures, le cinéma et une culture musicale très ancrée. Ces passions sont le moteur qui alimente mon envie de forger des mécaniques originales et les mondes de demain." 
+                   data-en="My creations are fueled by major video games, cinema, and deeply rooted musical culture. These passions drive my desire to forge original mechanics and the worlds of tomorrow.">
+                    Mes créations sont nourries par des œuvres vidéoludiques majeures, le cinéma et une culture musicale très ancrée. Ces passions sont le moteur qui alimente mon envie de forger des mécaniques originales et les mondes de demain.
+                </p>
             </div>
 
-            <div class="timeline reveal">
-                <div class="timeline-item active-item">
-                    <span class="date lang-txt" data-fr="2024 - PRÉSENT" data-en="2024 - PRESENT">2024 - PRÉSENT</span>
-                    <h3 class="lang-txt" data-fr="Bachelor Game Design" data-en="Bachelor's Degree in Game Design">Bachelor Game Design</h3>
-                    <p class="school">ISART Digital Paris</p>
-                    <p class="lang-txt" data-fr="Expérience de production complète de jeux vidéo et de jeux de plateau." data-en="Full production experience in video games and board games.">Expérience de production complète de jeux vidéo et de jeux de plateau.</p>
+            <div id="background">
+                <div class="sec-head">
+                    <span class="sec-num">05 // ÉTUDES</span>
+                    <h2 class="lang-txt" data-fr="PARCOURS" data-en="JOURNEY">PARCOURS</h2>
                 </div>
-
-                <div class="timeline-item">
-                    <span class="date">2022 - 2024</span>
-                    <h3>BTS SIO (SLAM)</h3>
-                    <p class="school">Ensemble Sainte Marie</p>
-                    <p class="lang-txt" data-fr="Développement informatique et web." data-en="Software and web development.">Développement informatique et web.</p>
+                <div class="edu-list">
+                    <div class="edu-item">
+                        <span class="edu-date">2024 - PRÉSENT</span>
+                        <h3>Bachelor 3 Game Design</h3>
+                        <p class="edu-school">ISART Digital Paris</p>
+                        <p class="lang-txt" data-fr="Expérience de production complète de jeux vidéo et de jeux de plateau." data-en="Complete production experience in video games and board games.">Expérience de production complète de jeux vidéo et de jeux de plateau.</p>
+                    </div>
+                    <div class="edu-item">
+                        <span class="edu-date">2022 - 2024</span>
+                        <h3>BTS SIO (SLAM)</h3>
+                        <p class="edu-school">Ensemble Sainte Marie</p>
+                        <p class="lang-txt" data-fr="Développement informatique et web." data-en="IT and web development.">Développement informatique et web.</p>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- =========================================
-             SECTION 06 : CONTACT
-             ========================================= -->
-        <section id="contact" class="section contact-section">
-            <div class="contact-box reveal">
-                <span class="section-index">06 // CONTACT</span>
+    <!-- =========================================
+         SECTION 05 : CONTACT
+         ========================================= -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <div class="contact-panel">
+                <span class="sec-num">06 // CONTACT</span>
                 <h2 class="lang-txt" data-fr="PRÊT À COMMENCER ?" data-en="READY TO START?">PRÊT À COMMENCER ?</h2>
-                <p class="lang-txt" data-fr="Actuellement à la recherche d'opportunités en Game Design, QA, Level Design & UX.<br><strong>À la recherche d'un stage (Février à Avril).</strong>" data-en="Currently looking for opportunities in Game Design, QA, Level Design & UX.<br><strong>Looking for an internship (February to April).</strong>">
-                    Actuellement à la recherche d'opportunités en Game Design, QA, Level Design & UX.<br>
-                    <strong>À la recherche d'un stage (Février à Avril).</strong>
+                <p class="lang-txt" 
+                   data-fr="Actuellement à la recherche d'opportunités en <strong>Game Design, QA, Level Design</strong> & <strong>UX</strong> — Stage (Février à Avril 2027) et Alternance (à partir de Septembre 2027)." 
+                   data-en="Currently looking for opportunities in <strong>Game Design, QA, Level Design</strong> & <strong>UX</strong> — Internship (Feb-Apr 2027) and Work-Study (from Sept 2027).">
+                    Actuellement à la recherche d'opportunités en <strong>Game Design, QA, Level Design</strong> & <strong>UX</strong> — Stage (Février à Avril 2027) et Alternance (à partir de Septembre 2027).
                 </p>
 
-                <div class="email-wrapper">
-                    <a href="mailto:afonsoanthonyy@gmail.com" class="email-link">afonsoanthonyy@gmail.com</a>
-                    <button class="copy-email-btn" onclick="copyEmail()">
-                        <i class="fa-regular fa-copy"></i> <span id="copy-label" class="lang-txt" data-fr="COPIER" data-en="COPY">COPIER</span>
+                <div class="contact-mail-group">
+                    <a href="mailto:afonsoanthonyy@gmail.com" class="mail-display">afonsoanthonyy@gmail.com</a>
+                    <button class="btn-outline-dark" onclick="copyEmail()">
+                        <i class="fa-regular fa-copy"></i> <span id="copy-label">COPIER</span>
                     </button>
                 </div>
 
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/anthony-afonso-a9272225b/" target="_blank" class="btn-cyber-secondary">
-                        <i class="fa-brands fa-linkedin-in"></i> LINKEDIN
-                    </a>
-                    <a href="STAGECV.pdf" target="_blank" class="btn-cyber-primary">
-                        <i class="fa-solid fa-file-pdf"></i> <span class="lang-txt" data-fr="CV (PDF)" data-en="RESUME (PDF)">CV (PDF)</span>
-                    </a>
+                <div class="contact-buttons">
+                    <a href="https://www.linkedin.com/in/anthony-afonso-a9272225b/" target="_blank" class="btn-solid-red">LINKEDIN</a>
+                    <a href="STAGECV.pdf" target="_blank" class="btn-outline-dark">CV (PDF)</a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </main>
-
-    <footer>
+    <footer class="site-footer">
         <p>© 2026 Anthony Afonso — Game & Level Designer</p>
     </footer>
 
-    <!-- MODALES DES PROJETS -->
-    <div id="project-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-top-bar">
-                <div class="modal-nav-arrows">
-                    <button class="modal-nav-btn" onclick="navigateModal(-1)">
-                        <i class="fa-solid fa-chevron-left"></i> <span class="lang-txt" data-fr="PRÉCÉDENT" data-en="PREV">PRÉCÉDENT</span>
-                    </button>
-                    <button class="modal-nav-btn" onclick="navigateModal(1)">
-                        <span class="lang-txt" data-fr="SUIVANT" data-en="NEXT">SUIVANT</span> <i class="fa-solid fa-chevron-right"></i>
-                    </button>
+    <!-- =========================================
+         MODALE DÉTAIL PROJET (TEXTES NATURELS)
+         ========================================= -->
+    <div id="project-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-bar">
+                <div class="modal-arrows">
+                    <button class="modal-arrow-btn" onclick="navigateModal(-1)">← PRÉC.</button>
+                    <button class="modal-arrow-btn" onclick="navigateModal(1)">SUIV. →</button>
                 </div>
-                <button class="close-btn" onclick="closeModal()" aria-label="Fermer">×</button>
+                <button class="modal-close" onclick="closeModal()">×</button>
             </div>
-            
+
             <!-- 1. SYNERGY OS -->
-            <div id="modal-synergy" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">PUZZLE / SIMULATEUR • PROJET SOLO</span>
-                <h2 class="modal-title">SYNERGY OS v95.0</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="synergy1.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="En 2099, l'air extérieur est toxique. Vous avez loué vos organes vitaux à Synergy Corp et téléchargé votre esprit dans leur intranet : SYNERGY OS v95.0.<br><br>Explorez un open-space labyrinthique qui grandi de jours en jours, accomplissez des mini-jeux corporatifs absurdes et hydratez-vous aux fontaines pour empêcher votre jauge de Burn-Out d'atteindre 100%." data-en="In 2099, outside air is toxic. You rented your vital organs to Synergy Corp and uploaded your mind into their intranet: SYNERGY OS v95.0.<br><br>Explore a labyrinthine open-space that grows day by day, complete absurd corporate mini-games, and drink from water coolers to keep your Burnout meter below 100%.">En 2099, l'air extérieur est toxique. Vous avez loué vos organes vitaux à Synergy Corp et téléchargé votre esprit dans leur intranet : SYNERGY OS v95.0.<br><br>Explorez un open-space labyrinthique qui grandi de jours en jours, accomplissez des mini-jeux corporatifs absurdes et hydratez-vous aux fontaines pour empêcher votre jauge de Burn-Out d'atteindre 100%.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-sliders"></i> <span class="lang-txt" data-fr="SYSTEM DESIGN & ÉQUILIBRAGE" data-en="SYSTEM DESIGN & BALANCING">SYSTEM DESIGN & ÉQUILIBRAGE</span></h3>
-                    <p class="lang-txt" data-fr="Pour rendre la pression du burn-out constante mais juste, j'ai modélisé l'équilibrage de la jauge sur Excel en croisant le temps moyen des mini-jeux avec les distances de marche vers les points d'eau. Un logigramme complet structure l'architecture des tâches." data-en="To make burnout pressure constant yet fair, I modeled gauge balancing in Excel by crossing average mini-game times with walking distances to water coolers. A full flowchart structures the task architecture.">Pour rendre la pression du burn-out constante mais juste, j'ai modélisé l'équilibrage de la jauge sur Excel en croisant le temps moyen des mini-jeux avec les distances de marche vers les points d'eau. Un logigramme complet structure l'architecture des tâches.</p>
+            <div id="modal-synergy" class="modal-item">
+                <span class="modal-kicker">SOLO • PUZZLE / OS SIMULATOR</span>
+                <h2>SYNERGY OS v95.0</h2>
+                <div class="modal-video"><video controls playsinline><source src="synergy1.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="En 2099, l'air extérieur est devenu irrespirable. Pour survivre, vous avez loué vos organes vitaux à Synergy Corp et transféré votre conscience dans leur intranet : SYNERGY OS v95.0. Sous le regard de Mr. Synergie, un programme de rentabilité sans pitié, vous démarrez un stage d'essai où le moindre écart humain mène au renvoi immédiat.<br><br>Dans cette interface rétro, vous explorez un open-space labyrinthique généré par le système. Il faut enchaîner des mini-jeux de bureau absurdes tout en passant régulièrement aux fontaines à eau pour éviter que votre jauge de burn-out n'atteigne 100 %." 
+                   data-en="In 2099, the outside air is unbreathable. To survive, you rented your vital organs to Synergy Corp and uploaded your mind into their intranet: SYNERGY OS v95.0. Watched closely by Mr. Synergie, a ruthless efficiency program, you begin a trial internship where any sign of humanity leads to immediate dismissal.<br><br>Inside this retro interface, you explore a maze-like open office generated by the system. You have to chain absurd office mini-games while regularly visiting water coolers so your burnout gauge never hits 100%.">
+                    En 2099, l'air extérieur est devenu irrespirable. Pour survivre, vous avez loué vos organes vitaux à Synergy Corp et transféré votre conscience dans leur intranet : SYNERGY OS v95.0. Sous le regard de Mr. Synergie, un programme de rentabilité sans pitié, vous démarrez un stage d'essai où le moindre écart humain mène au renvoi immédiat.<br><br>Dans cette interface rétro, vous explorez un open-space labyrinthique généré par le système. Il faut enchaîner des mini-jeux de bureau absurdes tout en passant régulièrement aux fontaines à eau pour éviter que votre jauge de burn-out n'atteigne 100 %.
+                </p>
+                <div class="modal-note">
+                    <h4 class="lang-txt" data-fr="ÉQUILIBRAGE & ARCHITECTURE" data-en="BALANCING & ARCHITECTURE">ÉQUILIBRAGE & ARCHITECTURE</h4>
+                    <p class="lang-txt" 
+                       data-fr="Pour garder la pression constante sans rendre le jeu injuste, j'ai calibré la montée du burn-out sur Excel en comparant le temps moyen passé sur chaque mini-jeu avec les trajets vers les points d'eau. J'ai également posé toute la structure des tâches sur un logigramme avant d'attaquer l'intégration." 
+                       data-en="To keep pressure high without making the game unfair, I calibrated the burnout rate in Excel by comparing average mini-game completion times against walking distances to water coolers. I also mapped out the entire task structure in a flowchart before building the game.">
+                        Pour garder la pression constante sans rendre le jeu injuste, j'ai calibré la montée du burn-out sur Excel en comparant le temps moyen passé sur chaque mini-jeu avec les trajets vers les points d'eau. J'ai également posé toute la structure des tâches sur un logigramme avant d'attaquer l'intégration.
+                    </p>
                 </div>
-                <div class="modal-link-container">
-                    <a href="flowchart_synergy.pdf" target="_blank" class="btn-cyber-secondary"><i class="fa-solid fa-diagram-project"></i> <span class="lang-txt" data-fr="LOGIGRAMME SYSTÈME (PDF)" data-en="SYSTEM FLOWCHART (PDF)">LOGIGRAMME SYSTÈME (PDF)</span></a>
-                    <a href="https://rydels5.itch.io/synergy-os-v950" target="_blank" class="btn-cyber-primary"><i class="fa-brands fa-itch-io"></i> <span class="lang-txt" data-fr="JOUER SUR ITCH.IO" data-en="PLAY ON ITCH.IO">JOUER SUR ITCH.IO</span></a>
+                <div class="modal-links">
+                    <a href="flowchart_synergy.pdf" target="_blank" class="btn-outline-dark"><i class="fa-solid fa-project-diagram"></i> LOGIGRAMME SYSTÈME</a>
+                    <a href="https://rydels5.itch.io/synergy-os-v950" target="_blank" class="btn-solid-red"><i class="fa-brands fa-itch-io"></i> JOUER SUR ITCH.IO</a>
                 </div>
             </div>
 
             <!-- 2. FLING -->
-            <div id="modal-fling" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">PLATEFORME 2.5D • PROJET ÉQUIPE</span>
-                <h2 class="modal-title">FLING</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="FlingTrailer.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="Fling est un plateformer 2.5d avec une mécanique de possession d'objets ronds pour traverser les niveaux et atteindre le cœur de la planète." data-en="Fling is a 2.5D platformer with a round-object possession mechanic to traverse levels and reach the planet's core.">Fling est un plateformer 2.5d avec une mécanique de possession d'objets ronds pour traverser les niveaux et atteindre le cœur de la planète.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-layer-group"></i> <span class="lang-txt" data-fr="PROCESSUS DE LEVEL DESIGN" data-en="LEVEL DESIGN PROCESS">PROCESSUS DE LEVEL DESIGN</span></h3>
-                    <p class="lang-txt" data-fr="L'intention derrière les niveaux était de créer un 'Flow' ininterrompu. J'ai utilisé une méthode itérative en Greyboxing pour calibrer les distances de dash et de rebond avant l'intégration artistique, en structurant une courbe de difficulté progressive (introduction sans danger, validation, variation)." data-en="The intention behind the levels was to create an uninterrupted 'Flow'. I used an iterative Greyboxing method to calibrate dash and bounce distances prior to art integration, structuring a progressive difficulty curve (safe introduction, validation, twist).">L'intention derrière les niveaux était de créer un 'Flow' ininterrompu. J'ai utilisé une méthode itérative en Greyboxing pour calibrer les distances de dash et de rebond avant l'intégration artistique, en structurant une courbe de difficulté progressive (introduction sans danger, validation, variation).</p>
+            <div id="modal-fling" class="modal-item">
+                <span class="modal-kicker">ÉQUIPE • PLATEFORME 2.5D</span>
+                <h2>FLING</h2>
+                <div class="modal-video"><video controls playsinline><source src="FlingTrailer.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="Fling est un jeu de plateforme en 2.5D dans lequel on dirige une petite créature gluante capable de prendre le contrôle d'objets ronds. Le but est d'atteindre la clé de chaque niveau pour ouvrir la route vers le cœur de la planète." 
+                   data-en="Fling is a 2.5D platformer where you guide a small gooey creature able to take over round objects. The goal is to reach the key in each level to open the path toward the planet's core.">
+                    Fling est un jeu de plateforme en 2.5D dans lequel on dirige une petite créature gluante capable de prendre le contrôle d'objets ronds. Le but est d'atteindre la clé de chaque niveau pour ouvrir la route vers le cœur de la planète.
+                </p>
+                <div class="modal-note">
+                    <h4 class="lang-txt" data-fr="CONSTRUCTION DES NIVEAUX" data-en="LEVEL CONSTRUCTION">CONSTRUCTION DES NIVEAUX</h4>
+                    <p class="lang-txt" 
+                       data-fr="Sur les niveaux, je voulais éviter les temps morts entre deux sauts. J'ai d'abord monté les parcours en volumes simples pour vérifier les portées de propulsion et ajuster le rythme avant l'habillage graphique." 
+                       data-en="For the levels, I wanted to avoid dead time between jumps. I first built the routes using simple blockouts to verify launch distances and adjust the pacing before final art pass.">
+                        Sur les niveaux, je voulais éviter les temps morts entre deux sauts. J'ai d'abord monté les parcours en volumes simples pour vérifier les portées de propulsion et ajuster le rythme avant l'habillage graphique.
+                    </p>
                 </div>
-                <div class="modal-link-container">
-                    <a href="https://loveneedlove.itch.io/fling" target="_blank" class="btn-cyber-primary"><i class="fa-brands fa-itch-io"></i> <span class="lang-txt" data-fr="JOUER SUR ITCH.IO" data-en="PLAY ON ITCH.IO">JOUER SUR ITCH.IO</span></a>
+                <div class="modal-links">
+                    <a href="https://loveneedlove.itch.io/fling" target="_blank" class="btn-solid-red"><i class="fa-brands fa-itch-io"></i> JOUER SUR ITCH.IO</a>
                 </div>
             </div>
 
             <!-- 3. KENJIRO -->
-            <div id="modal-kenjiro" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">ONE-BUTTON FIGHTING • PROJET SOLO</span>
-                <h2 class="modal-title">KENJIRO</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="KenjiroTrailer.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="Kenjiro est un jeu de combat de samouraïs en 1 contre 1, jouable avec un seul bouton par joueur." data-en="Kenjiro is a 1v1 samurai fighting game playable with a single button per player.">Kenjiro est un jeu de combat de samouraïs en 1 contre 1, jouable avec un seul bouton par joueur.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-wrench"></i> <span class="lang-txt" data-fr="RÉSOLUTION DE PROBLÈME DESIGN" data-en="DESIGN PROBLEM SOLVING">RÉSOLUTION DE PROBLÈME DESIGN</span></h3>
-                    <p class="lang-txt" data-fr="<strong>Problème :</strong> Comment créer de la profondeur tactique et éviter le 'button mashing' avec un seul input ?<br><br><strong>Solution :</strong> Implémentation d'un système strict basé sur des fenêtres de frames. Selon le timing de pression et l'état de l'adversaire, l'unique bouton déclenche une attaque, une parade parfaite ou un contre mortel, transformant la contrainte en un duel psychologique." data-en="<strong>Problem:</strong> How to create tactical depth and prevent button mashing with a single input?<br><br><strong>Solution:</strong> Implemented a strict frame-window timing system. Depending on press timing and opponent state, the single button triggers an attack, a perfect parry, or a lethal counter."><strong>Problème :</strong> Comment créer de la profondeur tactique et éviter le 'button mashing' avec un seul input ?<br><br><strong>Solution :</strong> Implémentation d'un système strict basé sur des fenêtres de frames. Selon le timing de pression et l'état de l'adversaire, l'unique bouton déclenche une attaque, une parade parfaite ou un contre mortel, transformant la contrainte en un duel psychologique.</p>
+            <div id="modal-kenjiro" class="modal-item">
+                <span class="modal-kicker">SOLO • ONE-BUTTON FIGHTING</span>
+                <h2>KENJIRO</h2>
+                <div class="modal-video"><video controls playsinline><source src="KenjiroTrailer.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="Kenjiro est un jeu de duel de samouraïs en 1 contre 1 qui se joue entièrement avec un seul bouton par joueur." 
+                   data-en="Kenjiro is a 1v1 samurai duel game played entirely with a single button per player.">
+                    Kenjiro est un jeu de duel de samouraïs en 1 contre 1 qui se joue entièrement avec un seul bouton par joueur.
+                </p>
+                <div class="modal-note">
+                    <h4 class="lang-txt" data-fr="CONTRÔLE À UNE TOUCHE" data-en="ONE-BUTTON CONTROL">CONTRÔLE À UNE TOUCHE</h4>
+                    <p class="lang-txt" 
+                       data-fr="Avec une seule touche disponible, le risque était que les joueurs appuient en boucle sans réfléchir. J'ai donc découpé l'action selon le moment de la pression et l'état de l'adversaire : la même touche sert à frapper, parer au bon moment ou déclencher un contre. Le duel repose sur l'observation et la feinte plutôt que sur la vitesse de clic." 
+                       data-en="With only one button available, the main risk was players mashing it without thinking. I split the action based on press timing and the opponent's state: the same button handles strikes, timed parries, and counters. Duels rely on reading your opponent and feinting rather than clicking fast.">
+                        Avec une seule touche disponible, le risque était que les joueurs appuient en boucle sans réfléchir. J'ai donc découpé l'action selon le moment de la pression et l'état de l'adversaire : la même touche sert à frapper, parer au bon moment ou déclencher un contre. Le duel repose sur l'observation et la feinte plutôt que sur la vitesse de clic.
+                    </p>
                 </div>
-                <div class="modal-link-container">
-                    <a href="https://rydels5.itch.io/kenjiro" target="_blank" class="btn-cyber-primary"><i class="fa-brands fa-itch-io"></i> <span class="lang-txt" data-fr="JOUER SUR ITCH.IO" data-en="PLAY ON ITCH.IO">JOUER SUR ITCH.IO</span></a>
+                <div class="modal-links">
+                    <a href="https://rydels5.itch.io/kenjiro" target="_blank" class="btn-solid-red"><i class="fa-brands fa-itch-io"></i> JOUER SUR ITCH.IO</a>
                 </div>
             </div>
 
             <!-- 4. DUSKED -->
-            <div id="modal-dusked" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">JEU DE RYTHME • PROJET ÉQUIPE</span>
-                <h2 class="modal-title">DUSKED</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="dusked1.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="Jeu de rythme demandant de la précision et de la mémoire.<br><br>Une sombre nuit d’automne, Luna ne trouvait pas le sommeil. Rongée par l'empreinte de ses traumatismes, elle trouve réconfort auprès de son ami imaginaire que vous incarnez pour la protéger des ombres en synchronisant vos attaques sur la musique." data-en="Rhythm game requiring precision and memory.<br><br>On a dark autumn night, Luna couldn't sleep. Consumed by past traumas, she finds comfort in her imaginary friend whom you play to protect her from shadows by syncing attacks to the music.">Jeu de rythme demandant de la précision et de la mémoire.<br><br>Une sombre nuit d’automne, Luna ne trouvait pas le sommeil. Rongée par l'empreinte de ses traumatismes, elle trouve réconfort auprès de son ami imaginaire que vous incarnez pour la protéger des ombres en synchronisant vos attaques sur la musique.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-music"></i> <span class="lang-txt" data-fr="SIGNIFIANTS & RYTHME" data-en="SIGNIFIERS & RHYTHM">SIGNIFIANTS & RYTHME</span></h3>
-                    <p class="lang-txt" data-fr="Travail sur la lisibilité de l'action : synchronisation des vagues d'ennemis avec le BPM de la musique et intégration de retours visuels/sonores clairs permettant au joueur d'anticiper les attaques sans quitter Luna des yeux." data-en="Focus on action readability: synchronizing enemy waves with the track's BPM and integrating clear audio-visual feedback so players can anticipate threats without losing focus on Luna.">Travail sur la lisibilité de l'action : synchronisation des vagues d'ennemis avec le BPM de la musique et intégration de retours visuels/sonores clairs permettant au joueur d'anticiper les attaques sans quitter Luna des yeux.</p>
-                </div>
-                <div class="modal-link-container">
-                    <a href="https://rydels5.itch.io/dusked" target="_blank" class="btn-cyber-primary"><i class="fa-brands fa-itch-io"></i> <span class="lang-txt" data-fr="JOUER SUR ITCH.IO" data-en="PLAY ON ITCH.IO">JOUER SUR ITCH.IO</span></a>
+            <div id="modal-dusked" class="modal-item">
+                <span class="modal-kicker">ÉQUIPE • ACTION / RYTHME</span>
+                <h2>DUSKED</h2>
+                <div class="modal-video"><video controls playsinline><source src="dusked1.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="Par une nuit d'automne, Luna n'arrive pas à dormir et sort prendre l'air pour chasser ses idées noires. Assaillie par ses souvenirs, elle s'appuie sur son ami imaginaire pour tenir bon face à la colère et aux regrets.<br><br>Dans Dusked, vous incarnez cet ami imaginaire et repoussez les ombres qui entourent Luna en calant vos attaques sur le tempo de la musique." 
+                   data-en="On an autumn night, Luna cannot sleep and steps outside to clear her head. Overwhelmed by past memories, she relies on her imaginary friend to hold back anger and regret.<br><br>In Dusked, you play as that imaginary friend and fend off the shadows surrounding Luna by timing your attacks to the music.">
+                    Par une nuit d'automne, Luna n'arrive pas à dormir et sort prendre l'air pour chasser ses idées noires. Assaillie par ses souvenirs, elle s'appuie sur son ami imaginaire pour tenir bon face à la colère et aux regrets.<br><br>Dans Dusked, vous incarnez cet ami imaginaire et repoussez les ombres qui entourent Luna en calant vos attaques sur le tempo de la musique.
+                </p>
+                <div class="modal-links">
+                    <a href="https://rydels5.itch.io/dusked" target="_blank" class="btn-solid-red"><i class="fa-brands fa-itch-io"></i> JOUER SUR ITCH.IO</a>
                 </div>
             </div>
 
             <!-- 5. KILLER SHARK -->
-            <div id="modal-killer" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">ACTION / BRAWLER • PROJET ÉQUIPE</span>
-                <h2 class="modal-title">KILLER SHARK FROM OUTER SPACE</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="KillerTrailer.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="Brawler nerveux axé sur le Dash et l'impact des coups. Vous incarnez un requin cybernétique animé par un désir de vengeance." data-en="Fast-paced brawler focused on Dash mechanics and hit impact. You play as a cybernetic shark driven by vengeance.">Brawler nerveux axé sur le Dash et l'impact des coups. Vous incarnez un requin cybernétique animé par un désir de vengeance.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-bolt"></i> <span class="lang-txt" data-fr="COMBAT DESIGN & GAME FEEL" data-en="COMBAT DESIGN & GAME FEEL">COMBAT DESIGN & GAME FEEL</span></h3>
-                    <p class="lang-txt" data-fr="Conception du système de combat rapproché et calibrage du 'Juice' : ajustement des frames de hitstop, screenshakes directionnels et projections d'ennemis pour renforcer la sensation de puissance du personnage." data-en="Designed the close-quarters combat system and calibrated 'Juice': tuned hitstop frames, directional screen shakes, and enemy knockback to amplify the character's weight and power.">Conception du système de combat rapproché et calibrage du 'Juice' : ajustement des frames de hitstop, screenshakes directionnels et projections d'ennemis pour renforcer la sensation de puissance du personnage.</p>
-                </div>
-                <div class="modal-link-container">
-                    <a href="https://windokk.itch.io/killer-shark" target="_blank" class="btn-cyber-primary"><i class="fa-brands fa-itch-io"></i> <span class="lang-txt" data-fr="JOUER SUR ITCH.IO" data-en="PLAY ON ITCH.IO">JOUER SUR ITCH.IO</span></a>
+            <div id="modal-killer" class="modal-item">
+                <span class="modal-kicker">ÉQUIPE • ACTION / BRAWLER</span>
+                <h2>KILLER SHARK FROM OUTER SPACE</h2>
+                <div class="modal-video"><video controls playsinline><source src="KillerTrailer.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="Dans Killer Shark From Outer Space, vous contrôlez un requin transformé en machine de guerre bien décidé à régler ses comptes." 
+                   data-en="In Killer Shark From Outer Space, you control a shark rebuilt into a war machine dead set on getting payback.">
+                    Dans Killer Shark From Outer Space, vous contrôlez un requin transformé en machine de guerre bien décidé à régler ses comptes.
+                </p>
+                <div class="modal-links">
+                    <a href="https://windokk.itch.io/killer-shark" target="_blank" class="btn-solid-red"><i class="fa-brands fa-itch-io"></i> JOUER SUR ITCH.IO</a>
                 </div>
             </div>
 
             <!-- 6. MOON PACT -->
-            <div id="modal-moonpact" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">JEU DE PLATEAU • PROJET ÉQUIPE</span>
-                <h2 class="modal-title">MOON PACT</h2>
-                <div class="video-container"><video controls playsinline class="project-video"><source src="MoonTrailer.mp4" type="video/mp4"></video></div>
-                <p class="lang-txt" data-fr="Jeu de plateau stratégique en miroir sous l'influence de la lune." data-en="Strategic mirror board game under the influence of the moon.">Jeu de plateau stratégique en miroir sous l'influence de la lune.</p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-chess-board"></i> <span class="lang-txt" data-fr="PROTOTYPAGE & PLAYTESTS" data-en="PROTOTYPING & PLAYTESTING">PROTOTYPAGE & PLAYTESTS</span></h3>
-                    <p class="lang-txt" data-fr="Élaboration des règles de déplacement en miroir et équilibrage des pouvoirs liés au cycle lunaire à travers plusieurs sessions de playtests observés, réduisant la durée moyenne d'une partie tout en augmentant la tension stratégique." data-en="Crafted mirror movement rules and balanced lunar-cycle abilities across multiple observed playtest sessions, tightening match duration while increasing strategic tension.">Élaboration des règles de déplacement en miroir et équilibrage des pouvoirs liés au cycle lunaire à travers plusieurs sessions de playtests observés, réduisant la durée moyenne d'une partie tout en augmentant la tension stratégique.</p>
-                </div>
+            <div id="modal-moonpact" class="modal-item">
+                <span class="modal-kicker">ÉQUIPE • BOARD GAME</span>
+                <h2>MOON PACT</h2>
+                <div class="modal-video"><video controls playsinline><source src="MoonTrailer.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="Jeu de plateau tactique en miroir où les phases de la lune modifient les règles et les déplacements sur le terrain." 
+                   data-en="Tactical mirror board game where moon phases alter rules and movement across the board.">
+                    Jeu de plateau tactique en miroir où les phases de la lune modifient les règles et les déplacements sur le terrain.
+                </p>
             </div>
 
-            <!-- 7. UE5 SECRET PROJECT -->
-            <div id="modal-ue5" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">UNREAL ENGINE 5 • PROJET SOLO</span>
-                <h2 class="modal-title">PROJET NON DÉVOILÉ</h2>
-                <div class="locked-box">
-                    <i class="fa-solid fa-lock"></i>
-                    <h3 class="lang-txt" data-fr="EN COURS DE PRODUCTION" data-en="IN PRODUCTION">EN COURS DE PRODUCTION</h3>
-                    <p class="lang-txt" data-fr="Prototypage solo sous <strong>Unreal Engine 5</strong> (3C, Level Design & Blueprints). Présentation complète à venir." data-en="Solo prototyping in <strong>Unreal Engine 5</strong> (3C, Level Design & Blueprints). Full reveal coming soon.">Prototypage solo sous <strong>Unreal Engine 5</strong> (3C, Level Design & Blueprints). Présentation complète à venir.</p>
+            <!-- 7. SPEC WAR -->
+            <div id="modal-shapeshooter" class="modal-item">
+                <span class="modal-kicker">ÉQUIPE • SHOOTER MOBILE</span>
+                <h2>SPEC WAR</h2>
+                <div class="modal-video"><video controls playsinline><source src="ShapeTrailer.mp4" type="video/mp4"></video></div>
+                <p class="lang-txt" 
+                   data-fr="SPEC WAR est un jeu de tir mobile nerveux en vue isométrique pensé pour des parties courtes en free-to-play." 
+                   data-en="SPEC WAR is a fast-paced isometric mobile shooter built for quick free-to-play sessions.">
+                    SPEC WAR est un jeu de tir mobile nerveux en vue isométrique pensé pour des parties courtes en free-to-play.
+                </p>
+            </div>
+
+            <!-- 8. PROJET UE5 -->
+            <div id="modal-ue5" class="modal-item">
+                <span class="modal-kicker">SOLO • UNREAL ENGINE 5</span>
+                <h2>PROJET NON DÉVOILÉ</h2>
+                <div class="modal-note">
+                    <h4>EN DÉVELOPPEMENT</h4>
+                    <p class="lang-txt" 
+                       data-fr="Prototype personnel en cours de création sous Unreal Engine 5. Les premières images arriveront bientôt." 
+                       data-en="Personal prototype currently in the works in Unreal Engine 5. First footage coming soon.">
+                        Prototype personnel en cours de création sous Unreal Engine 5. Les premières images arriveront bientôt.
+                    </p>
                 </div>
             </div>
 
             <!-- STAGE BABASPORT -->
-            <div id="modal-babasport" class="modal-project-content" style="display: none;">
-                <span class="modal-tag">2026 • STAGE GAME DESIGN</span>
-                <h2 class="modal-title">Stage Game Design — Babasport</h2>
-                <div class="video-container" style="padding: 15px; background: #090a10;">
-                    <img src="babasport.png" alt="Création Babasport" style="width: 100%; max-height: 450px; object-fit: contain; display: block; margin: 0 auto;">
-                </div>
-                <p class="lang-txt" data-fr="Durant mon stage chez Babasport, j'ai travaillé sur le projet du Cluedo universel, j'ai eu l'entière responsabilité de la création des livrets. Mes tâches consistaient à réaliser un repérage virtuel via Google Maps. Je devais identifier des points d'intérêt dans la ville cible (monuments, statues, places) et y intégrer mes énigmes. Une fois le parcours validé, je réalisais le design des énigmes et la mise en page du livret final. L'objectif était de livrer un document prêt à être imprimé et joué en totale autonomie par les clients. Vous pouvez retrouver ci-dessous des exemples concrets de mes réalisations interactives et documentations créées pour les villes de Bordeaux et Lille." data-en="During my internship at Babasport, I worked on the Universal Cluedo project and had full responsibility for creating the game booklets. My tasks involved conducting virtual scouting via Google Maps to identify points of interest in the target city (monuments, statues, squares) and integrating my puzzles into them. Once the route was validated, I designed the puzzles and laid out the final booklet. The goal was to deliver a print-ready document that clients could play completely independently. Below are concrete examples of my interactive creations and documentation developed for the cities of Bordeaux and Lille.">
-                    Durant mon stage chez Babasport, j'ai travaillé sur le projet du Cluedo universel, j'ai eu l'entière responsabilité de la création des livrets. Mes tâches consistaient à réaliser un repérage virtuel via Google Maps. Je devais identifier des points d'intérêt dans la ville cible (monuments, statues, places) et y intégrer mes énigmes. Une fois le parcours validé, je réalisais le design des énigmes et la mise en page du livret final. L'objectif était de livrer un document prêt à être imprimé et joué en totale autonomie par les clients. Vous pouvez retrouver ci-dessous des exemples concrets de mes réalisations interactives et documentations créées pour les villes de Bordeaux et Lille.
+            <div id="modal-babasport" class="modal-item">
+                <span class="modal-kicker">EXPÉRIENCE PRO • 2026</span>
+                <h2>STAGE : BABASPORT</h2>
+                <div class="modal-video"><img src="babasport.png" alt="Création Babasport"></div>
+                <p class="lang-txt" 
+                   data-fr="Pendant mon stage chez Babasport, j'ai pris en charge la création des livrets pour le projet du Cluedo universel. Je commençais par repérer les lieux clés d'une ville sur Google Maps (monuments, statues, places) afin de tracer un parcours cohérent. Une fois l'itinéraire validé, j'écrivais les énigmes liées au décor et je réalisais la mise en page complète du carnet pour qu'il soit prêt à imprimer et jouable en autonomie. Voici les livrets conçus pour Bordeaux et Lille." 
+                   data-en="During my internship at Babasport, I handled the creation of player booklets for the Universal Cluedo project. I started by scouting key landmarks in a city via Google Maps (monuments, statues, squares) to map out a logical route. Once approved, I wrote location-based puzzles and laid out the full booklet ready for print and autonomous play. Here are the booklets created for Bordeaux and Lille.">
+                    Pendant mon stage chez Babasport, j'ai pris en charge la création des livrets pour le projet du Cluedo universel. Je commençais par repérer les lieux clés d'une ville sur Google Maps (monuments, statues, places) afin de tracer un parcours cohérent. Une fois l'itinéraire validé, j'écrivais les énigmes liées au décor et je réalisais la mise en page complète du carnet pour qu'il soit prêt à imprimer et jouable en autonomie. Voici les livrets conçus pour Bordeaux et Lille.
                 </p>
-                <div class="case-study">
-                    <h3><i class="fa-solid fa-folder-open"></i> MES RÉALISATIONS</h3>
-                    <div class="modal-link-container" style="margin-top: 16px;">
-                        <a href="bordeaux.pdf" target="_blank" class="btn-cyber-primary"><i class="fa-solid fa-file-pdf"></i> RÉALISATION BORDEAUX</a>
-                        <a href="lille.pdf" target="_blank" class="btn-cyber-secondary"><i class="fa-solid fa-file-pdf"></i> RÉALISATION LILLE</a>
-                    </div>
+                <div class="modal-links">
+                    <a href="bordeaux.pdf" target="_blank" class="btn-outline-dark"><i class="fa-solid fa-file-pdf"></i> RÉALISATION BORDEAUX</a>
+                    <a href="lille.pdf" target="_blank" class="btn-outline-dark"><i class="fa-solid fa-file-pdf"></i> RÉALISATION LILLE</a>
                 </div>
             </div>
-
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
